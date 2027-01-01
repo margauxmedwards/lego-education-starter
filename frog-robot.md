@@ -2,6 +2,22 @@
 
 # The frog robot
 
+## How ours is built
+
+| Front | Side | Top |
+|---|---|---|
+| <img src="img/robot-front.jpg" width="250" alt="Front view: the webcam faces forwards, above the two drive wheels."> | <img src="img/robot-side.jpg" width="250" alt="Side view: webcam at the front, Raspberry Pi on top, small wheels trailing at the back."> | <img src="img/robot-top.jpg" width="250" alt="Top view: the Raspberry Pi with the webcam plugged into a USB port and its spare cable bundled up."> |
+
+- The **Double Motor** is the base and drives the two large wheels.
+- Two small wheels at the back hold it level.
+- The **webcam** sits at the front, facing forwards.
+- The **Raspberry Pi 4** is on top, held on with a ribbon. A rubber band or hook-and-loop strap would also do.
+- The spare webcam cable is bundled so it stays clear of the wheels.
+
+The photos do not show a power supply. To drive untethered, the Pi needs one on board, such as a USB-C power bank rated 5 V, 3 A.
+
+## How the program works
+
 ![frog.py takes a picture, keeps the pixels in the HSV range, boxes the biggest patch, chooses wheel speeds and sends them to the motors, then repeats.](img/frog-loop.svg)
 
 ![The robot turns towards the frog while driving, and stops when the frog is close or out of sight.](img/steering.svg)

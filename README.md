@@ -6,6 +6,8 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 ![The webcam plugs into a Raspberry Pi, which talks to the LEGO devices over Bluetooth. You control the Pi from a laptop over Wi-Fi.](img/system.svg)
 
+<img src="img/robot-side.jpg" width="420" alt="The robot from the side: webcam at the front over two large wheels, a Raspberry Pi tied on top, and small wheels at the back.">
+
 ## Start here
 
 | Page | Read it to |
