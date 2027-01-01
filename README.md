@@ -6,14 +6,14 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 ![The webcam plugs into a Raspberry Pi, which talks to the LEGO devices over Bluetooth. You control the Pi from a laptop over Wi-Fi.](img/system.svg)
 
-**Jump to:** [Mentors](#for-mentors) · [Quick start](#quick-start) · [Raspberry Pi](#moving-to-a-raspberry-pi) · [Python cheat sheet](#python-cheat-sheet) · [Challenges](#challenges-for-teams) · [Troubleshooting](#troubleshooting)
+**Jump to:** [Mentors](#for-mentors) · [Card setup](#set-up-your-connection-card) · [Quick start](#quick-start) · [Raspberry Pi](#moving-to-a-raspberry-pi) · [Python cheat sheet](#python-cheat-sheet) · [Challenges](#challenges-for-teams) · [Troubleshooting](#troubleshooting)
 
 ## For mentors
 
 ### What your team needs
 
 - A kit with any of: Single Motor, Double Motor, Color Sensor, Controller.
-- The kit's Connection Card, with your devices set up on it (follow LEGO's instructions for the kit).
+- The kit's Connection Card, with your devices [set up on it](#set-up-your-connection-card).
 - A computer with Bluetooth. Chromebooks will not work, because their Linux environment cannot reach Bluetooth.
 - [pixi](https://pixi.sh) and git.
 - For the robot stage: a Raspberry Pi 4, a 16 GB or larger SD card and a USB webcam.
@@ -56,6 +56,19 @@ We used it for three reasons:
 - LEGO's instructions ask for Python 3.14. Our laptop had 3.12, and pixi provided 3.14 without changing the system's Python.
 - The same project folder works on the laptop and the Pi, which have different processors.
 - Students type one command, such as `pixi run spin`, and do not need to manage virtual environments.
+
+## Set up your Connection Card
+
+A Connection Card is how your program tells your kit apart from everyone else's. It has a colour and a four-digit number. You tap it on each device once, then give the same colour and number to `pixi run setup`.
+
+![Read the colour and number from your card, tap the card on each switched-on device, and check the device lights up in the card's colour.](img/card-setup.svg)
+
+1. **Read the card.** The number is printed along the bottom, next to a small shape in the card's colour. 1234 in the picture is an example.
+2. **Switch a device on** and [tap the card over it](https://education.lego.com/en-us/products/lego-education-connection-cards/45657/). Do this for every motor, sensor and controller you will use.
+3. **Check the light.** The device lights up in the card's colour.
+4. **Tell the computer.** Run `pixi run setup` and type the colour letter and number. Tapping sets up the device; `setup` tells your program which card to look for. You need both.
+
+With two cards, note which devices you tapped with which. To move a device to another card, tapping it with the new one should do it. If a device shows as `not found`, check its light colour against your card and tap it again.
 
 ## Quick start
 
