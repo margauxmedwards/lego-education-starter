@@ -1,3 +1,3 @@
 title: LEGO Education for robots
 description: Using the kits beyond the classroom
-exclude: [README.md, pixi.toml, pixi.lock, LICENSE]
+exclude: [skills, README.md, pixi.toml, pixi.lock, LICENSE]

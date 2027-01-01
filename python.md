@@ -1,5 +1,7 @@
 # Write your own programs
 
+> **Developer guide:** [SKILL.md](https://github.com/margauxmedwards/lego-education-starter/blob/main/skills/lego-education-robots/SKILL.md) documents every device, reading and program pattern in one file, for you or an AI coding assistant.
+
 ## Python cheat sheet
 
 A summary of the commands teams are likely to need first, based on LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation). See there for the full list. Start each program with:

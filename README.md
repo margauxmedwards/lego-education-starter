@@ -10,6 +10,10 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 <img src="img/robot-side.jpg" width="420" alt="The robot from the side: webcam at the front over two large wheels, a Raspberry Pi tied on top, and small wheels at the back.">
 
+## Build your own
+
+[skills/lego-education-robots/SKILL.md](skills/lego-education-robots/SKILL.md) is the developer guide: commands, readings and program patterns in one file. Copy its folder to `~/.claude/skills/` to use it as a Claude skill.
+
 ## Start here
 
 | Page | Read it to |
