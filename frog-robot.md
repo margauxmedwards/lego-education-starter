@@ -2,6 +2,12 @@
 
 # The frog robot
 
+## Meet the frog
+
+<img src="img/frog.jpg" width="250" alt="A small crocheted green frog with black bead eyes and a yellow tummy.">
+
+The robot looks for the frog's green wool. Any object with a strong colour that stands out from the room will work.
+
 ## How ours is built
 
 | Front | Side | Top |
