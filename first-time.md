@@ -1,19 +1,16 @@
 # New to this? Start here
 
-This page is for teachers and students who have only ever typed into the Python window, the one with `>>>`. That is enough to start. You will copy a few commands, and change one number in a program.
+If you have only ever typed into the Python window, the one with `>>>`, that is enough to start.
 
-## The idea in one minute
-
-There are two computers:
-
-- **Your laptop** is where you type and watch.
-- **The Raspberry Pi** is a small computer that rides on the robot. It runs the program and moves the motors.
-
-Your laptop talks to the Pi over Wi-Fi. If a robot does something, the Pi told it to.
+There are two computers. You type on **your laptop**. The **Raspberry Pi** rides on the robot and runs the program, and the two talk over Wi-Fi.
 
 ## Two windows that look alike
 
-Most early problems come from typing in the wrong one. Look at the start of the line:
+Commands go in the **terminal**. Python code goes after `>>>`. Check the start of the line:
+
+<p data-os="windows">To open the terminal, click Start, type <code>powershell</code> and press Enter.</p>
+<p data-os="mac">To open the terminal, press Command+Space, type <code>terminal</code> and press Enter.</p>
+<p data-os="linux">To open the terminal, press Ctrl+Alt+T.</p>
 
 | The line starts with | You are in | What to type there |
 |---|---|---|
@@ -25,29 +22,6 @@ Most early problems come from typing in the wrong one. Look at the start of the 
 
 - To leave Python, type `exit()` and press Enter.
 - To leave the Pi and get back to your laptop, type `exit` and press Enter.
-
-Unless a page says "on the Pi", type commands in the terminal on your laptop.
-
-## Open the terminal
-
-<div data-os="windows" markdown="1">
-
-**Windows:** click Start, type `powershell` and press Enter.
-
-</div>
-<div data-os="mac" markdown="1">
-
-**Mac:** press Command+Space, type `terminal` and press Enter.
-
-</div>
-<div data-os="linux" markdown="1">
-
-**Linux:** press Ctrl+Alt+T, or look for Terminal in your apps.
-
-</div>
-
-Some tips:
-
 - Type or paste **one line at a time**, then press Enter.
 - Wait for the start of the line to come back before you type the next command. Some commands take a few minutes the first time.
 - To paste: <span data-os="windows">right-click in PowerShell.</span> <span data-os="mac">press Command+V on a Mac.</span> <span data-os="linux">press Ctrl+Shift+V on Linux.</span>
@@ -56,10 +30,10 @@ Some tips:
 
 ## Set up once
 
-Ask whoever looks after your computers to help with this part. It takes the longest, and you only do it once.
+Ask whoever looks after your computers to help. Do these in order:
 
 1. [Set up the Raspberry Pi](raspberry-pi.md).
-2. [Install the tools and connect your laptop](quick-start.md).
+2. [Install the tools and connect your laptop](quick-start.md). It ends with checking your LEGO devices.
 
 <details markdown="1">
 <summary>What to ask your school's IT team</summary>
@@ -77,25 +51,6 @@ You can copy this into an email:
 If the school network cannot do the last one, a separate router or a phone hotspot usually can.
 
 </details>
-
-## Every lesson
-
-1. Turn the Pi on and wait a couple of minutes.
-2. Open the terminal on your laptop.
-3. Go to the project folder. You need to do this each time you open a terminal:
-   ```bash
-   cd lego-education-starter
-   ```
-4. Check your LEGO devices. Nothing moves:
-   ```bash
-   pixi run connect
-   ```
-5. Clear some space, then turn a motor:
-   ```bash
-   pixi run spin
-   ```
-
-If the motor turned, everything is working.
 
 ## Use the Python window you know
 
@@ -150,20 +105,6 @@ nano my_spin.py
 
 Working on a copy keeps the original safe, and your file stays put when the project is updated.
 
-## When Python shows an error
-
-A block of red or confusing text is normal. **Read the last line first.** It says what went wrong, and the line above it usually shows where. Most often it is a missing bracket or quote, or a capital letter in the wrong place. [Troubleshooting](troubleshooting.md) covers the common messages.
-
-## Words you will meet
-
-| Word | Meaning |
-|---|---|
-| Terminal | A window where you type commands to a computer |
-| Command | One line you type in the terminal |
-| Folder | The same folders you see on your desktop. `cd` means "go into this folder". |
-| SSH | A safe way to type commands on another computer, here the Pi |
-| pixi | Installs the right Python for this project, and runs its programs |
-| Git | Downloads the project, and its updates |
-| Program or script | A file of Python, ending in `.py` |
+If you see an error, read its **last line** first. [Troubleshooting](troubleshooting.md) covers the common ones.
 
 Next: [set up your Connection Card](cards.md).
