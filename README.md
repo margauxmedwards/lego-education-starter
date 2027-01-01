@@ -53,7 +53,7 @@ We used it for three reasons:
    ```bash
    pixi run setup
    ```
-   The first run downloads everything, so it needs internet and takes a while. It asks for the colour and number of each Connection Card you want to use (a kit may have two), then checks what connects. Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
+   The first run downloads everything, so it needs internet and takes a while. It asks for the colour and number of your Connection Cards (up to two), then checks what connects. Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
 
 Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, or `pixi run test-kit` to repeat the check.
 

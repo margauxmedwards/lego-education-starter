@@ -5,10 +5,10 @@ import kit
 
 
 def ask_cards():
-    print("Enter each Connection Card you want to use. Press Enter on an empty colour to finish.")
+    print("Enter your Connection Cards (up to two). With only one, press Enter on the second colour.")
     print("Colours:", ", ".join(c.lower() for c in kit.COLOURS))
     cards = []
-    while True:
+    while len(cards) < 2:
         colour = input(f"\nCard {len(cards) + 1} colour: ").strip().upper()
         if not colour:
             if cards:
@@ -23,6 +23,7 @@ def ask_cards():
             print("The number should be digits only. Try that card again.")
             continue
         cards.append({"colour": colour, "number": number})
+    return cards
 
 
 def main():
