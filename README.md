@@ -26,7 +26,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 This guide came from one afternoon's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
 
-- The Connection Card filtering in these scripts has not been tested on hardware yet.
+- Connecting with saved Connection Cards has been tested on the Raspberry Pi.
 - Windows and macOS are included in `pixi.toml` but have not been tried.
 - On the Pi, the browser view was tried with the camera only, without motors.
 - Running on battery, with several kits nearby, or for the length of a match has not been tried.
@@ -61,6 +61,33 @@ We used it for three reasons:
    Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
 
 Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, and `pixi run connect` to repeat the check.
+
+## How the setup works
+
+A pixi **task** is a short name for a command. They are listed under `[tasks]` in `pixi.toml`:
+
+```toml
+setup = "python setup_kit.py"
+connect = "python test_kit.py"
+```
+
+So `pixi run setup` runs `setup_kit.py` with the project's own Python and libraries, installing them first if needed. Setting up a kit takes two steps, with a break to switch the devices on.
+
+**Step 1, `pixi run setup`** (`setup_kit.py`) asks for up to two cards, each as a colour letter and a number. It checks that the colour is one it knows and that the number is digits only, then saves them to `cards.json`:
+
+```json
+[
+  {"colour": "ORANGE", "number": "0049"}
+]
+```
+
+It does not use Bluetooth, so the devices can be off. The number above is an example.
+
+**Step 2, `pixi run connect`** (`test_kit.py`) looks for each of the four device types and reports what it finds.
+
+Both this step and the examples that use the kit connect through `kit.connect` in `kit.py`. It tries your first card and, if that finds nothing, your second. A device on the second card therefore takes longer to connect, so enter the card you use most first.
+
+`cards.json` is listed in `.gitignore`, so a team's cards are not committed, and `git pull` does not overwrite them. Each computer needs its own setup: doing it on a laptop does not set up the Pi.
 
 ## The examples
 
