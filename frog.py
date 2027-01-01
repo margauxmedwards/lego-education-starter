@@ -1,10 +1,8 @@
-"""Find a green blob with the webcam.
+"""Find a green blob with the webcam, and watch it in a web browser.
 
-pixi run frog          camera only
+pixi run frog          camera and HSV sliders
 pixi run frog-drive    Double Motor also drives to the blob and stops close to it
-Drag the sliders to set the HSV min and max. Press q in the video window to quit.
-
-Add --web to skip the windows and watch at http://localhost:8000 (Ctrl+C to quit).
+Open http://localhost:8000 to watch. Ctrl+C in the terminal quits.
 """
 import json
 import signal
@@ -13,6 +11,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import cv2
 import numpy as np
@@ -40,17 +39,13 @@ SLIDERS = (("H min", 179), ("S min", 255), ("V min", 255),
            ("H max", 179), ("S max", 255), ("V max", 255))
 
 
-def make_sliders():
-    cv2.namedWindow("HSV range", cv2.WINDOW_NORMAL)
-    cv2.resizeWindow("HSV range", 600, 300)
-    for (name, top), value in zip(SLIDERS, [*LOWER, *UPPER]):
-        cv2.createTrackbar(name, "HSV range", int(value), top, lambda _: None)
-
-
-def read_sliders():
+def set_slider(index, value):
+    """Change one end of the HSV range and remember it."""
     global LOWER, UPPER
-    values = [cv2.getTrackbarPos(name, "HSV range") for name, _ in SLIDERS]
+    values = [int(v) for v in (*LOWER, *UPPER)]
+    values[index] = max(0, min(int(value), SLIDERS[index][1]))
     LOWER, UPPER = np.array(values[:3]), np.array(values[3:])
+    SAVED.write_text(json.dumps([values[:3], values[3:]]))
 
 
 def green_mask(frame):
@@ -87,11 +82,57 @@ def steer(box, frame_width):
 
 latest_jpeg = None
 
+PAGE = """<!doctype html>
+<meta charset="utf-8"><title>Frog finder</title>
+<style>body{font-family:sans-serif;margin:1em}img{max-width:100%}
+label{display:flex;gap:1em;align-items:center;max-width:40em;margin:.3em 0}
+label span{width:4em}input{flex:1}output{width:3em}</style>
+<img src="/stream" alt="camera on the left, matching pixels in white on the right">
+<div id="sliders"></div>
+<script>
+SLIDERS.forEach(([name, top, value], i) => {
+  const row = document.createElement("label");
+  row.innerHTML = `<span>${name}</span><input type="range" min="0" max="${top}" value="${value}"><output>${value}</output>`;
+  row.querySelector("input").oninput = (e) => {
+    row.querySelector("output").value = e.target.value;
+    fetch(`/set?i=${i}&v=${e.target.value}`, {method: "POST"});
+  };
+  document.getElementById("sliders").append(row);
+});
+</script>
+"""
 
-class Stream(BaseHTTPRequestHandler):
-    """Send the newest camera picture to a browser, skipping any it was too slow for."""
+
+class Web(BaseHTTPRequestHandler):
+    """The page with the sliders, and the live picture."""
 
     def do_GET(self):
+        if self.path == "/stream":
+            self.stream()
+        elif self.path == "/":
+            values = [int(v) for v in (*LOWER, *UPPER)]
+            sliders = [[name, top, value] for (name, top), value in zip(SLIDERS, values)]
+            page = PAGE.replace("SLIDERS.forEach", json.dumps(sliders) + ".forEach").encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        try:
+            query = parse_qs(urlparse(self.path).query)
+            set_slider(int(query["i"][0]), int(query["v"][0]))
+        except (KeyError, IndexError, ValueError):
+            self.send_error(400)
+            return
+        self.send_response(204)
+        self.end_headers()
+
+    def stream(self):
+        """Send the newest picture, skipping any the browser was too slow for."""
         self.send_response(200)
         self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
         self.end_headers()
@@ -114,12 +155,11 @@ def interrupt(*_):
     raise KeyboardInterrupt
 
 
-def main(drive, web):
+def main(drive):
     global latest_jpeg
     camera = cv2.VideoCapture(settings.CAMERA, BACKEND)
     if not camera.isOpened():
         raise SystemExit("Could not open the webcam")
-
     camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)  # don't queue up old pictures
     # Stop the motors if the SSH session closes.
     if hasattr(signal, "SIGHUP"):  # not on Windows
@@ -127,8 +167,6 @@ def main(drive, web):
     signal.signal(signal.SIGTERM, interrupt)
 
     motors = None
-    if not web:
-        make_sliders()
     try:
         if drive:
             import legoeducation as le
@@ -139,53 +177,41 @@ def main(drive, web):
             if not motors.connected:
                 raise SystemExit("Double Motor not found")
 
-        if web:
-            # localhost only: reach it from another computer with ssh -L
-            server = ThreadingHTTPServer(("127.0.0.1", 8000), Stream)
-            server.daemon_threads = True
-            threading.Thread(target=server.serve_forever, daemon=True).start()
-            print("Watch at http://localhost:8000  (Ctrl+C to quit)", flush=True)
+        # localhost only: reach it from another computer with ssh -L
+        server = ThreadingHTTPServer(("127.0.0.1", 8000), Web)
+        server.daemon_threads = True
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        print("Open http://localhost:8000  (Ctrl+C to quit)", flush=True)
 
         while True:
             ok, frame = camera.read()
             if not ok:
                 break
-            if not web:
-                read_sliders()
-                cv2.imshow("what counts as frog", green_mask(frame))
+            mask = green_mask(frame)
             box = find_blob(frame)
             if box:
                 x, y, w, h = box
                 cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)
                 cv2.putText(frame, "frog", (x, y - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-            left, right = steer(box, frame.shape[1])
             if motors:
+                left, right = steer(box, frame.shape[1])
                 if left or right:
                     motors.movement_move_tank(speed_left=left, speed_right=right)
                 else:
                     motors.movement_stop()
-            for row, (label, values) in enumerate((("min", LOWER), ("max", UPPER))):
-                text = f"{label}  H {values[0]}  S {values[1]}  V {values[2]}"
-                cv2.putText(frame, text, (10, 25 + 25 * row), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
-            if web:
-                latest_jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 70])[1].tobytes()
-            else:
-                cv2.imshow("frog finder", frame)
-                if cv2.waitKey(30) & 0xFF == ord("q"):
-                    break
+            both = np.hstack([frame, cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)])
+            latest_jpeg = cv2.imencode(".jpg", both, [cv2.IMWRITE_JPEG_QUALITY, 70])[1].tobytes()
     except KeyboardInterrupt:
         pass
     finally:
-        if not web:
-            SAVED.write_text(json.dumps([LOWER.tolist(), UPPER.tolist()]))
-        print(f"HSV min {LOWER.tolist()}  max {UPPER.tolist()}", flush=True)
+        # A second Ctrl+C must not interrupt stopping the motors.
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         camera.release()
-        if not web:
-            cv2.destroyAllWindows()
         if motors and motors.connected:
             motors.movement_stop()
             motors.disconnect()
+        print(f"HSV min {LOWER.tolist()}  max {UPPER.tolist()}", flush=True)
 
 
 if __name__ == "__main__":
-    main("--drive" in sys.argv, "--web" in sys.argv)
+    main("--drive" in sys.argv)

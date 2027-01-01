@@ -100,23 +100,21 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
 | `pixi run frog` | Finds a green object with the webcam | Webcam |
 | `pixi run frog-drive` | Also drives to it and stops when close | Webcam, Double Motor |
-| `pixi run frog-web` | Camera view in a web browser | Webcam |
-| `pixi run frog-web-drive` | Browser view with motors | Webcam, Double Motor |
 
 LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation) lists everything each device can do.
 
 ### Tuning the colour
 
-`pixi run frog` opens the camera view, a black-and-white view of what matches, and sliders for the minimum and maximum of hue, saturation and value (HSV).
+Run `pixi run frog` and open <http://localhost:8000> (from a Pi, see [See the camera](#3-see-the-camera)). The page shows the camera, a black-and-white view of what matches, and sliders for the minimum and maximum of hue, saturation and value (HSV).
 
 1. Start wide: H 25 to 95, S 30 to 255, V 30 to 255. Your object should turn white.
 2. Raise S min until most of the background turns black.
 3. Raise V min to remove dark patches.
 4. Narrow H until mainly your object is left. Green is roughly 35 to 85.
 
-With `frog-drive` or `frog-web-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `frog.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
+With `frog-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `frog.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
-Press `q` to save. The range goes into `frog_colour.json` on that computer, and the other `frog` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see below). Lighting changes the result, so tune again at a new venue.
+Each change is saved as you make it. The range goes into `frog_colour.json` on that computer, and the other `frog` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see below). Lighting changes the result, so tune again at a new venue.
 
 ## Moving to a Raspberry Pi
 
@@ -157,27 +155,15 @@ Our Pi started with Bluetooth blocked, which the `rfkill` line fixes.
 
 ### 3. See the camera
 
-Plug the webcam into the Pi. There are two ways to see what it sees.
-
-**Browser view (use this for driving).** Log out, then log in again with a tunnel:
+Plug the webcam into the Pi. Log out, then log in again with a tunnel:
 
 ```bash
 ssh -L 8765:localhost:8000 yourname@team1pi.local
 cd lego-education-starter
-pixi run frog-web
-```
-
-Open <http://localhost:8765> on your laptop. That command is camera only. To move the motors as well, run `pixi run frog-web-drive`. Press Ctrl+C to stop. The stream is only reachable through your SSH login.
-
-**Windows with sliders (use this for tuning).** On a Linux laptop:
-
-```bash
-ssh -Y yourname@team1pi.local
-cd lego-education-starter
 pixi run frog
 ```
 
-This lags badly over Wi-Fi, which is why the browser view exists. Windows and macOS need extra software (an X server) for `ssh -Y`.
+Open <http://localhost:8765> on your laptop to see the camera and the sliders. That command does not move anything. To drive, press Ctrl+C and run `pixi run frog-drive`. The page is only reachable through your SSH login.
 
 ## Adding your own sensors
 
@@ -212,7 +198,7 @@ Save your program in the project folder, so `import kit` works, and run it with 
 | No box around your object | Tune the sliders, or bring the object closer. |
 | `team1pi.local` not found | Wait longer, check the laptop is on the same Wi-Fi, or look for the Pi in your router's device list. Some school networks block this. |
 | `Address already in use` from `ssh -L` | Another program uses 8765. Pick another number and open that one instead. |
-| `OSError: ... Address already in use` from `frog-web` | An earlier `frog-web` is still running. Stop it with Ctrl+C, or restart the Pi. |
+| `OSError: ... Address already in use` from `frog` | An earlier `frog` is still running. Stop it with Ctrl+C, or restart the Pi. |
 | `channel 3: open failed` | The browser tab is still open after you stopped the program. Close it. |
 
 ## Before a competition
