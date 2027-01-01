@@ -51,6 +51,10 @@ Run `pixi run camera-setup` and open <http://localhost:8000>. It always uses the
 3. If the background is white too, raise S min, then V min, then bring the two H handles closer together.
 4. Stop when mainly your object is white. **Reset to green** starts again.
 
+This is what a tuned camera can look like. Shaded parts of the frog are still black, but the carpet and wall are black too, and the red box has found the frog. The box covers only the biggest white patch.
+
+![The camera setup page: a crocheted frog in a red box labelled target, the matching pixels in white on the right, and the Hue, Saturation and Value bars underneath.](img/camera-setup.webp)
+
 > With `follow-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `follow.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
 Each change is saved as you make it. The range goes into `colour.json` on the Pi, and `follow-drive` uses it. Lighting changes the result, so tune again at a new venue.
