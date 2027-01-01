@@ -4,6 +4,10 @@ This guide gets a LEGO® Education Computer Science & AI kit running from Python
 
 It is a community guide. It is not produced or endorsed by the LEGO Group, and it is not a competition rule. Check your league's current rules before building a robot around this.
 
+![The webcam plugs into a Raspberry Pi, which talks to the LEGO devices over Bluetooth. You control the Pi from a laptop over Wi-Fi.](img/system.svg)
+
+**Jump to:** [Mentors](#for-mentors) · [Quick start](#quick-start) · [Raspberry Pi](#moving-to-a-raspberry-pi) · [Python cheat sheet](#python-cheat-sheet) · [Challenges](#challenges-for-teams) · [Troubleshooting](#troubleshooting)
+
 ## For mentors
 
 ### What your team needs
@@ -30,6 +34,18 @@ This guide came from one afternoon's work with one kit, on an Ubuntu laptop and 
 - Windows and macOS are included in `pixi.toml` but have not been tried.
 - On the Pi, the browser view was tried with the camera only, without motors.
 - Running on battery, with several kits nearby, or for the length of a match has not been tried.
+
+### A first session
+
+A suggested order, not yet tried with a class. Do the Pi setup yourself beforehand.
+
+| Stage | Students | Ready to move on when |
+|---|---|---|
+| 1. Connect | Run `setup` and `connect` | Their own devices say `connected` |
+| 2. Move | Run `spin`, then change the number of degrees | They can predict what the motor will do |
+| 3. Sense | Print a sensor or lever value in a loop | They can say what the numbers mean |
+| 4. Combine | Use a reading to control a motor | The robot reacts without anyone typing |
+| 5. See | Tune `frog`, then try `frog-drive` | They can explain why the HSV range matters |
 
 ## What is pixi, and why use it?
 
@@ -89,6 +105,8 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 
 `cards.json` is listed in `.gitignore`, so a team's cards are not committed, and `git pull` does not overwrite them. Each computer needs its own setup: doing it on a laptop does not set up the Pi.
 
+![Run setup, switch on your devices, run connect, tune with frog, then drive with frog-drive.](img/setup-steps.svg)
+
 ## The examples
 
 | Command | What it does | Needs |
@@ -115,6 +133,22 @@ Run `pixi run frog` and open <http://localhost:8000> (from a Pi, see [See the ca
 With `frog-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `frog.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
 Each change is saved as you make it. The range goes into `frog_colour.json` on that computer, and the other `frog` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see below). Lighting changes the result, so tune again at a new venue.
+
+## How the frog robot works
+
+![frog.py takes a picture, keeps the pixels in the HSV range, boxes the biggest patch, chooses wheel speeds and sends them to the motors, then repeats.](img/frog-loop.svg)
+
+![The robot turns towards the frog while driving, and stops when the frog is close or out of sight.](img/steering.svg)
+
+Things to change at the top of `frog.py`:
+
+| Setting | What it does |
+|---|---|
+| `FORWARD_SPEED` | Speed towards the object |
+| `TURN_SPEED` | How hard it steers |
+| `DEAD_ZONE` | How far off centre before it steers |
+| `STOP_WIDTH` | How close it gets before stopping |
+| `MIN_AREA` | Smallest patch that counts |
 
 ## Moving to a Raspberry Pi
 
@@ -164,6 +198,90 @@ pixi run frog
 ```
 
 Open <http://localhost:8765> on your laptop to see the camera and the sliders. That command does not move anything. To drive, press Ctrl+C and run `pixi run frog-drive`. The page is only reachable through your SSH login.
+
+## Python cheat sheet
+
+A summary of the commands teams are likely to need first, based on LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation). See there for the full list. Start each program with:
+
+```python
+import legoeducation as le
+
+import kit
+```
+
+Speeds are percentages from -100 to 100. Check `.connected` before using a device.
+
+### Single Motor
+
+```python
+motor = kit.connect(le.SingleMotor)
+motor.motor_run_for_degrees(360, speed=50)
+motor.motor_run_for_time(2000)        # milliseconds
+motor.motor_run(speed=30)             # keeps going...
+motor.motor_stop()                    # ...until you stop it
+print(motor.motor.position)           # degrees turned
+```
+
+### Double Motor
+
+```python
+robot = kit.connect(le.DoubleMotor)
+robot.movement_move_for_degrees(360)
+robot.movement_turn_for_degrees(90, direction=le.MOVEMENT_TURN_DIRECTION_LEFT)
+robot.movement_move_tank(speed_left=30, speed_right=30)   # keeps going
+robot.movement_stop()
+print(robot.imu_device.yaw)           # which way it is facing
+```
+
+### Color Sensor and Controller
+
+```python
+sensor = kit.connect(le.ColorSensor)
+print(sensor.sensor.color == le.LEGO_COLOR_RED)
+print(sensor.sensor.reflection)
+
+controller = kit.connect(le.Controller)
+print(controller.sensor.leftPercent, controller.sensor.rightPercent)
+```
+
+### Lights and sounds (any device)
+
+```python
+robot.light_color(le.LEGO_COLOR_GREEN, pattern=le.LIGHT_PATTERN_BREATHE)
+robot.beep(pattern=le.SOUND_PATTERN_BEEP_DOUBLE)
+```
+
+End every program with `disconnect()` on each device.
+
+## Challenges for teams
+
+Roughly easiest first.
+
+1. **Hello robot:** beep, change the light colour and turn a motor once.
+2. **Square dance:** drive in a square with `movement_move_for_degrees` and `movement_turn_for_degrees`. Does it end where it started?
+3. **Red light:** drive until the Color Sensor sees red.
+4. **Remote control:** change `drive.py` so one lever sets speed and the other steers.
+5. **Straight line:** use `imu_device.yaw` to correct the robot when it drifts.
+6. **Celebrate:** make `frog.py` beep once when it reaches the frog.
+7. **Search party:** make the robot turn slowly until it sees the frog, then drive to it.
+
+Here is a start on challenge 2. It has not been run on a robot.
+
+```python
+import legoeducation as le
+
+import kit
+
+robot = kit.connect(le.DoubleMotor)
+if not robot.connected:
+    raise SystemExit("Double Motor not found")
+
+for side in range(4):
+    robot.movement_move_for_degrees(360)
+    robot.movement_turn_for_degrees(90, direction=le.MOVEMENT_TURN_DIRECTION_RIGHT)
+
+robot.disconnect()
+```
 
 ## Adding your own sensors
 
