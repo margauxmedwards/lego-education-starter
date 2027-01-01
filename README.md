@@ -19,7 +19,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 | Page | Read it to |
 |---|---|
 | [New to this?](first-time.md) | Start from the Python `>>>` window, with no terminal experience |
-| [For mentors](mentors.md) | Plan a session and know what has been tested |
+| [For mentors](mentors.md) | What you need and a suggested first session |
 | [Connection Cards](cards.md) | Pair your kit so teams do not clash |
 | [Start from your laptop](quick-start.md) | Connect your kit and run the examples on the Pi |
 | [Connect to a Raspberry Pi](raspberry-pi.md) | Set up a Pi with no screen |
