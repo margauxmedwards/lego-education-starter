@@ -1,0 +1,50 @@
+---
+layout: default
+home: true
+---
+<section class="hero">
+  <div class="pitch">
+    <h1>Teach a LEGO robot to chase a frog</h1>
+    <p>Use Python to run a LEGO® Education Computer Science &amp; AI kit. Start on a laptop, then add a Raspberry Pi and a webcam so the robot can see.</p>
+    <p class="actions"><a class="button" href="cards.html">Start building</a> <a class="plain" href="mentors.html">I'm a mentor</a></p>
+  </div>
+
+  <div class="sim" id="sim">
+    <div class="view" aria-label="A pretend camera view. Drag the frog to see what the robot would do.">
+      <div class="deadzone"></div>
+      <div class="frog"><img src="img/frog-cut.webp" alt="Crocheted green frog" draggable="false"></div>
+      <span class="hint">Drag the frog</span>
+    </div>
+    <div class="controls">
+      <label>Left or right <input type="range" id="pos" min="0" max="100" value="72"></label>
+      <label>Further or closer <input type="range" id="size" min="12" max="48" value="22"></label>
+      <label class="check"><input type="checkbox" id="mask"> Show only what matches the colour</label>
+    </div>
+    <div class="wheels">
+      <div><span>Left wheel</span><i><b id="lbar"></b></i><output id="lval">25</output></div>
+      <div><span>Right wheel</span><i><b id="rbar"></b></i><output id="rval">25</output></div>
+    </div>
+    <p class="says" id="says" aria-live="polite"></p>
+    <p class="note">A simulation using the same steering rule and speeds as <a href="colour-follower.html">the real program</a>.</p>
+  </div>
+</section>
+
+<section class="path">
+  <h2>From box to frog-chasing robot</h2>
+  <ol>
+    <li><a href="cards.html"><img src="img/card-setup.svg" alt=""><h3>Claim your kit</h3><p>Tap your Connection Card on each device, so you only ever drive your own robot.</p></a></li>
+    <li><a href="quick-start.html"><img class="photo" src="img/robot-front.jpg" alt=""><h3>Move something</h3><p>Install on a laptop, connect, and turn your first motor.</p></a></li>
+    <li><a href="raspberry-pi.html"><img class="photo" src="img/robot-top.jpg" alt=""><h3>Give the robot a brain</h3><p>Set up a Raspberry Pi with no screen or keyboard.</p></a></li>
+    <li><a href="quick-connect.html"><img class="photo" src="img/frog.jpg" alt=""><h3>See through its eyes</h3><p>Open the robot's camera in your own browser.</p></a></li>
+    <li><a href="colour-follower.html"><img class="photo" src="img/robot-side.jpg" alt=""><h3>Chase the frog</h3><p>Tune the colour, then let the robot drive to it.</p></a></li>
+  </ol>
+</section>
+
+<section class="more">
+  <a class="shot" href="dashboard.html"><img src="img/dashboard.png" alt="Dashboard showing live readings from four LEGO devices"><h3>Watch your sensors live</h3><p>Every reading from every device, on one web page.</p></a>
+  <div>
+    <a href="python.html"><h3>Make it do something new</h3><p>Seven challenges, from a first beep to a search party.</p></a>
+    <a href="mentors.html"><h3>Running a team?</h3><p>What you need, what has been tested and a suggested first session.</p></a>
+    <a href="troubleshooting.html"><h3>Stuck?</h3><p>The common problems and what to try.</p></a>
+  </div>
+</section>

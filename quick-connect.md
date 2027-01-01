@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # Quick connect: SSH and a web page
 
 The Pi has no screen, so the program shows its camera as a web page. SSH carries that page to your laptop. [Connect to the Pi](raspberry-pi.md) first.
@@ -37,7 +35,9 @@ ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run follow'
 
 Replace `follow` with `follow-drive` to drive. `-t` makes Ctrl+C reach the program. Only one login at a time can use port 8765.
 
-## How the web page is built
+<details markdown="1">
+<summary>How the web page is built</summary>
+
 
 `follow.py` runs a small web server using only Python's standard library. It answers three requests:
 
@@ -49,7 +49,11 @@ Replace `follow` with `follow-drive` to drive. `-t` makes Ctrl+C reach the progr
 
 It listens on `127.0.0.1`, which means only the Pi itself can reach it. Others on the Wi-Fi cannot open it; you get in through your SSH login.
 
-## Build your own
+</details>
+
+<details markdown="1">
+<summary>Build your own</summary>
+
 
 This shows a number on a web page and updates it every second. Replace `read_value` with a sensor reading.
 
@@ -76,3 +80,5 @@ ThreadingHTTPServer(("127.0.0.1", 8000), Page).serve_forever()
 ```
 
 Save it as `my_page.py` in the project folder on the Pi, run `pixi run python my_page.py`, and open <http://localhost:8765> through the same tunnel.
+
+</details>

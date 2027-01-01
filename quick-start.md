@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # Start on a laptop
 
 1. [Install pixi](https://pixi.sh/latest/#installation), then open a new terminal.
@@ -21,7 +19,9 @@
 
 Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, and `pixi run connect` to repeat the check.
 
-## What is pixi, and why use it?
+<details markdown="1">
+<summary>What is pixi, and why use it?</summary>
+
 
 [pixi](https://pixi.sh) installs the right version of Python and the libraries for a project into a folder inside that project. The list of what to install is in `pixi.toml`, and the exact versions are recorded in `pixi.lock`.
 
@@ -31,7 +31,11 @@ We used it for three reasons:
 - The same project folder works on the laptop and the Pi, which have different processors.
 - Students type one command, such as `pixi run spin`, and do not need to manage virtual environments.
 
-## How the setup works
+</details>
+
+<details markdown="1">
+<summary>How the setup works</summary>
+
 
 A pixi **task** is a short name for a command. They are listed under `[tasks]` in `pixi.toml`:
 
@@ -59,6 +63,8 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 `cards.json` is listed in `.gitignore`, so a team's cards are not committed, and `git pull` does not overwrite them. Each computer needs its own setup: doing it on a laptop does not set up the Pi.
 
 ![Run setup, switch on your devices, run connect, tune with follow, then drive with follow-drive.](img/setup-steps.svg)
+
+</details>
 
 ## The examples
 

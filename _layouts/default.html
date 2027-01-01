@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.home %}{{ site.title }}: starter guide{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+  <link rel="stylesheet" href="assets/site.css?v={{ site.time | date: '%s' }}">
+  <script src="assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
+  {% include head-custom.html %}
+</head>
+<body class="{% if page.home %}home{% else %}doc{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% assign pages = "cards:Cards,quick-start:Laptop,raspberry-pi:Raspberry Pi,quick-connect:Quick connect,colour-follower:Colour follower,python:Python,dashboard:Dashboard,mentors:Mentors,troubleshooting:Troubleshooting" | split: "," %}
+  {% assign here = page.name | split: "." | first %}
+  <header class="top">
+    <a class="brand" href="./"><img src="img/frog-cut.webp" alt="" width="29" height="32">{{ site.title }}</a>
+    <nav aria-label="Guide pages">
+      {% for entry in pages %}{% assign p = entry | split: ":" %}<a href="{{ p[0] }}.html"{% if p[0] == here %} aria-current="page"{% endif %}>{{ p[1] }}</a>{% endfor %}
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content }}
+    {% unless page.home %}
+    <nav class="pager" aria-label="Previous and next page">
+      {% for entry in pages %}{% assign p = entry | split: ":" %}{% if p[0] == here %}
+        {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign q = pages[i] | split: ":" %}<a class="prev" href="{{ q[0] }}.html"><small>Previous</small>{{ q[1] }}</a>{% endunless %}
+        {% unless forloop.last %}{% assign q = pages[forloop.index] | split: ":" %}<a class="next" href="{{ q[0] }}.html"><small>Next</small>{{ q[1] }}</a>{% endunless %}
+      {% endif %}{% endfor %}
+    </nav>
+    {% endunless %}
+  </main>
+
+  <footer>
+    <p>A community guide, not produced or endorsed by the LEGO Group, and not a competition rule. Check your league's current rules before building a robot around this.</p>
+    <p><a href="https://rcj.edwardsm.me/">RCJ Teacher Hub</a> <a href="https://github.com/margauxmedwards/lego-education-starter">Code on GitHub</a> <a href="https://github.com/margauxmedwards/lego-education-starter/blob/main/LICENSE">MIT licence</a></p>
+  </footer>
+</body>
+</html>

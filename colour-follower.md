@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # The colour follower
 
 ## Meet the frog
@@ -47,6 +45,6 @@ Run `pixi run follow` and open <http://localhost:8000> (from a Pi, see [Quick co
 3. Raise V min to remove dark patches.
 4. Narrow H until mainly your object is left. Green is roughly 35 to 85.
 
-With `follow-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `follow.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
+> With `follow-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `follow.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
 Each change is saved as you make it. The range goes into `colour.json` on that computer, and the other `follow` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see [Quick connect](quick-connect.md)). Lighting changes the result, so tune again at a new venue.

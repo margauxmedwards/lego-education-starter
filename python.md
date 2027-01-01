@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # Write your own programs
 
 ## Python cheat sheet
@@ -14,7 +12,9 @@ import kit
 
 Speeds are percentages from -100 to 100. Check `.connected` before using a device.
 
-### Single Motor
+<details markdown="1">
+<summary>Single Motor</summary>
+
 
 ```python
 motor = kit.connect(le.SingleMotor)
@@ -25,7 +25,11 @@ motor.motor_stop()                    # ...until you stop it
 print(motor.motor.position)           # degrees turned
 ```
 
-### Double Motor
+</details>
+
+<details markdown="1">
+<summary>Double Motor</summary>
+
 
 ```python
 robot = kit.connect(le.DoubleMotor)
@@ -36,7 +40,11 @@ robot.movement_stop()
 print(robot.imu_device.yaw)           # which way it is facing
 ```
 
-### Color Sensor and Controller
+</details>
+
+<details markdown="1">
+<summary>Color Sensor and Controller</summary>
+
 
 ```python
 sensor = kit.connect(le.ColorSensor)
@@ -47,7 +55,11 @@ controller = kit.connect(le.Controller)
 print(controller.sensor.leftPercent, controller.sensor.rightPercent)
 ```
 
-### Lights and sounds (any device)
+</details>
+
+<details markdown="1">
+<summary>Lights and sounds (any device)</summary>
+
 
 ```python
 robot.light_color(le.LEGO_COLOR_GREEN, pattern=le.LIGHT_PATTERN_BREATHE)
@@ -55,6 +67,8 @@ robot.beep(pattern=le.SOUND_PATTERN_BEEP_DOUBLE)
 ```
 
 End every program with `disconnect()` on each device.
+
+</details>
 
 ## Writing your own program
 

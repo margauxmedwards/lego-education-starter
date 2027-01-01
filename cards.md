@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # Set up your Connection Card
 
 A Connection Card is how your program tells your kit apart from everyone else's. It has a colour and a four-digit number. You tap it on each device once, then give the same colour and number to `pixi run setup`.

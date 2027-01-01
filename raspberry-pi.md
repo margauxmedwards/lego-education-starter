@@ -1,5 +1,3 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Dashboard](dashboard.md) · [Troubleshooting](troubleshooting.md)
-
 # Connect to a Raspberry Pi
 
 You do not need a screen or keyboard for the Pi. You need a Raspberry Pi 4, a 16 GB or larger SD card, a USB webcam and a laptop with an SD card reader.
@@ -24,7 +22,7 @@ Never share the other file, the one without `.pub`.
 
 ## 2. Write the SD card
 
-**Writing erases the card.** Copy off anything you want first.
+> **Writing erases the card.** Copy off anything you want first.
 
 In [Raspberry Pi Imager](https://www.raspberrypi.com/software/), choose:
 
