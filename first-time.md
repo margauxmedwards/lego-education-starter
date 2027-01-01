@@ -32,8 +32,9 @@ Commands go in the **terminal**. Python code goes after `>>>`. Check the start o
 
 Ask whoever looks after your computers to help. Do these in order:
 
-1. [Set up the Raspberry Pi](raspberry-pi.md).
-2. [Install the tools and connect your laptop](quick-start.md). It ends with checking your LEGO devices.
+1. [Step 1: set up the Raspberry Pi](raspberry-pi.md).
+2. [Step 2: set up your laptop](quick-start.md).
+3. [Step 3: connect your kit](cards.md).
 
 <details markdown="1">
 <summary>What to ask your school's IT team</summary>
@@ -84,27 +85,4 @@ motor.disconnect()
 exit()
 ```
 
-## Change your first program
-
-A program is the same lines saved in a file, so you do not have to type them again. Stay logged in to the Pi, in the project folder, and make your own copy of `spin.py`:
-
-```bash
-cp spin.py my_spin.py
-nano my_spin.py
-```
-
-`nano` is a simple editor. Use the arrow keys, because the mouse does not move the cursor.
-
-1. Find `360` and change it to `720`. That is two full turns.
-2. Press Ctrl+O, then Enter, to save.
-3. Press Ctrl+X to leave.
-4. Run it:
-   ```bash
-   pixi run python my_spin.py
-   ```
-
-Working on a copy keeps the original safe, and your file stays put when the project is updated.
-
-If you see an error, read its **last line** first. [Troubleshooting](troubleshooting.md) covers the common ones.
-
-Next: [set up your Connection Card](cards.md).
+Next: [step 1, set up the Raspberry Pi](raspberry-pi.md).

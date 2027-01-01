@@ -18,16 +18,19 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 | Page | Read it to |
 |---|---|
-| [New to this?](first-time.md) | Start from the Python `>>>` window, with no terminal experience |
+| [Step 1: Set up the Raspberry Pi](raspberry-pi.md) | Write the SD card and log in |
+| [Step 2: Set up your laptop](quick-start.md) | Install the tools and connect to the Pi |
+| [Step 3: Connect your kit](cards.md) | Connection Cards |
+| [Step 4: Move a motor](move.md) | Your first program |
+| [Step 5: Drive](drive.md) | Controller driving, and a program that drives itself |
+| [Step 6: Read your sensors](dashboard.md) | Live dashboard and reading in code |
+| [Step 7: Find a colour](camera.md) | Tune the webcam |
+| [Step 8: Chase the frog](colour-follower.md) | Put it together |
+| [New to this?](first-time.md) | Start from the Python `>>>` window |
+| [Quick connect](quick-connect.md) | SSH and the web page |
+| [Your own programs](python.md) | Commands and challenges |
 | [For mentors](mentors.md) | What you need and a suggested first session |
-| [Connection Cards](cards.md) | Pair your kit so teams do not clash |
-| [Start from your laptop](quick-start.md) | Connect your kit and run the examples on the Pi |
-| [Connect to a Raspberry Pi](raspberry-pi.md) | Set up a Pi with no screen |
-| [Quick connect](quick-connect.md) | Open the Pi's camera in your browser with one command |
-| [Colour follower](colour-follower.md) | Make a robot drive to a green object |
-| [Write your own programs](python.md) | Cheat sheet and challenges |
-| [Dashboard](dashboard.md) | See live readings from every device |
-| [Troubleshooting](troubleshooting.md) | Fix common problems |
+| [Troubleshooting](troubleshooting.md) | Common problems |
 
 For teaching RoboCupJunior more broadly, with any kit, see the [RCJ Teacher Hub](https://rcj.edwardsm.me/).
 

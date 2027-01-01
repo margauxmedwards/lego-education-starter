@@ -1,6 +1,6 @@
 # Quick connect: SSH and a web page
 
-The Pi has no screen, so the program shows its camera as a web page. SSH carries that page to your laptop. [Connect to the Pi](raspberry-pi.md) first.
+The Pi has no screen, so the program shows its camera as a web page. SSH carries that page to your laptop. [Set up the Pi](raspberry-pi.md) first.
 
 ![Your browser connects to port 8765 on the laptop. SSH carries it, encrypted, to port 8000 on the Pi, where follow.py is listening.](img/tunnel.svg)
 

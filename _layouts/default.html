@@ -13,12 +13,16 @@
 </head>
 <body class="{% if page.home %}home{% else %}doc{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  {% assign pages = "first-time:New to this?,cards:Cards,quick-start:Laptop,raspberry-pi:Raspberry Pi,quick-connect:Quick connect,colour-follower:Colour follower,python:Python,dashboard:Dashboard,mentors:Mentors,troubleshooting:Troubleshooting" | split: "," %}
+  {% assign steps = "raspberry-pi:Set up the Pi,quick-start:Set up your laptop,cards:Connect your kit,move:Move a motor,drive:Drive,dashboard:Sensors,camera:Camera,colour-follower:Chase the frog" | split: "," %}
+  {% assign extras = "first-time:New to this?,quick-connect:Quick connect,python:Your own programs,mentors:Mentors,troubleshooting:Troubleshooting" | split: "," %}
   {% assign here = page.name | split: "." | first %}
   <header class="top">
     <a class="brand" href="./"><img src="img/frog-cut.webp" alt="" width="29" height="32">{{ site.title }}</a>
-    <nav aria-label="Guide pages">
-      {% for entry in pages %}{% assign p = entry | split: ":" %}<a href="{{ p[0] }}.html"{% if p[0] == here %} aria-current="page"{% endif %}>{{ p[1] }}</a>{% endfor %}
+    <nav aria-label="Steps, in order">
+      <ol>{% for entry in steps %}{% assign p = entry | split: ":" %}<li><a href="{{ p[0] }}.html"{% if p[0] == here %} aria-current="page"{% endif %}><b>{{ forloop.index }}</b> {{ p[1] }}</a></li>{% endfor %}</ol>
+    </nav>
+    <nav class="extras" aria-label="Help and extras">
+      {% for entry in extras %}{% assign p = entry | split: ":" %}<a href="{{ p[0] }}.html"{% if p[0] == here %} aria-current="page"{% endif %}>{{ p[1] }}</a>{% endfor %}
     </nav>
   </header>
 
@@ -26,9 +30,9 @@
     {{ content }}
     {% unless page.home %}
     <nav class="pager" aria-label="Previous and next page">
-      {% for entry in pages %}{% assign p = entry | split: ":" %}{% if p[0] == here %}
-        {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign q = pages[i] | split: ":" %}<a class="prev" href="{{ q[0] }}.html"><small>Previous</small>{{ q[1] }}</a>{% endunless %}
-        {% unless forloop.last %}{% assign q = pages[forloop.index] | split: ":" %}<a class="next" href="{{ q[0] }}.html"><small>Next</small>{{ q[1] }}</a>{% endunless %}
+      {% for entry in steps %}{% assign p = entry | split: ":" %}{% if p[0] == here %}
+        {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign q = steps[i] | split: ":" %}<a class="prev" href="{{ q[0] }}.html"><small>Previous step</small>{{ q[1] }}</a>{% endunless %}
+        {% unless forloop.last %}{% assign q = steps[forloop.index] | split: ":" %}<a class="next" href="{{ q[0] }}.html"><small>Next step</small>{{ q[1] }}</a>{% endunless %}
       {% endif %}{% endfor %}
     </nav>
     {% endunless %}

@@ -1,4 +1,4 @@
-# Connect to a Raspberry Pi
+# Step 1: Set up the Raspberry Pi
 
 You do not need a screen or keyboard for the Pi. You need a Raspberry Pi 4, a 16 GB or larger SD card, a USB webcam and a laptop with an SD card reader.
 
@@ -34,8 +34,6 @@ Always include `yourname@`. Without it, your laptop sends its own username, whic
 
 Type `yes` if it asks whether to trust the Pi, then your Pi's password. Nothing shows while you type it.
 
-Once this works, [install the project on your laptop](quick-start.md) and run `pixi run setup-pi` there. It signs in with your password, then offers to set up an SSH key so you do not need the password again. A key is a pair of files: the public one, ending in `.pub`, goes on the Pi. Never share the other one.
-
 ### The Pi refuses your password
 
 `Permission denied (publickey)` means the Pi was set up to accept only SSH keys. Your password is not wrong: the Pi never asks for it. To turn passwords on, log in once with a screen and keyboard plugged into the Pi, or from a computer that already has a key, and run this on the Pi:
@@ -57,19 +55,17 @@ Then run `pixi run setup-pi` on your laptop again. If you cannot log in either w
 
 ## 3. Install the project
 
-On the Pi:
+Still logged in to the Pi, run these one at a time:
 
 ```bash
 curl -fsSL https://pixi.sh/install.sh | sh
 source ~/.bashrc
 git clone https://github.com/margauxmedwards/lego-education-starter.git
-cd lego-education-starter
 /usr/sbin/rfkill unblock bluetooth
-pixi run setup
-pixi run connect
+exit
 ```
 
-Our Pi started with Bluetooth blocked, which the `rfkill` line fixes. Enter your [Connection Card](cards.md) when `setup` asks.
+Our Pi started with Bluetooth blocked, which the `rfkill` line fixes. `exit` takes you back to your laptop.
 
 ## 4. Get updates later
 
@@ -80,4 +76,4 @@ cd lego-education-starter
 git pull
 ```
 
-Next: [set up quick connect](quick-connect.md) to see the camera in your browser.
+Next: [step 2, set up your laptop](quick-start.md).

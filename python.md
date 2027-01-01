@@ -89,7 +89,7 @@ motor.motor_run_for_degrees(360)
 motor.disconnect()
 ```
 
-Programs run on the Pi, so write yours there: log in with `ssh yourname@team1pi.local`, go to the project folder with `cd lego-education-starter`, and edit it with `nano myprogram.py`. Keep it in that folder, so `import kit` works, and run it with `pixi run python myprogram.py`. [New to this?](first-time.md#change-your-first-program) shows each step.
+Programs run on the Pi, so write yours there: log in with `ssh yourname@team1pi.local`, go to the project folder with `cd lego-education-starter`, and edit it with `nano myprogram.py`. Keep it in that folder, so `import kit` works, and run it with `pixi run python myprogram.py`. [Step 4](move.md#change-the-program) shows each step.
 
 ## Adding your own sensors
 

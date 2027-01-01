@@ -122,3 +122,9 @@ blockquote{margin:1.2rem 0;padding:.1rem 1rem;background:#fff7d6;border-radius:.
   main{padding-top:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Numbered steps, then the help pages on their own line */
+.top nav{flex-basis:100%}
+.top nav ol{display:flex;flex-wrap:wrap;gap:.2rem;margin:0;padding:0;list-style:none}
+.top nav ol b{display:inline-block;min-width:1.4em;text-align:center;border-radius:1em;background:var(--frog);color:var(--ink)}
+.top nav.extras{font-size:.85rem}

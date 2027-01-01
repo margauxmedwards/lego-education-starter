@@ -1,4 +1,6 @@
-# The colour follower
+# Step 8: Chase the frog
+
+Now the robot drives to the colour you tuned in [step 7](camera.md).
 
 ## Meet the frog
 
@@ -36,25 +38,39 @@ Things to change at the top of `follow.py`:
 | `STOP_WIDTH` | How close it gets before stopping |
 | `MIN_AREA` | Smallest patch that counts |
 
-## Tuning the colour
+## Run it
 
-Run `pixi run camera-setup` and open <http://localhost:8000>. It always uses the webcam on the Pi, even when you start it on your laptop (see [Quick connect](quick-connect.md)). The page shows the camera on the left and what matches, in white, on the right. Below are three bars, each with a min and a max handle:
-
-| Bar | What it means |
-|---|---|
-| Hue (H) | Which colour. Green is roughly 35 to 85. |
-| Saturation (S) | Pale to strong |
-| Value (V) | Dark to bright |
-
-1. Click your object in the camera picture. This sets all three bars to suit it.
-2. If parts of your object are black, move the handles further apart.
-3. If the background is white too, raise S min, then V min, then bring the two H handles closer together.
-4. Stop when mainly your object is white. **Reset to green** starts again.
-
-This is what a tuned camera can look like. Shaded parts of the frog are still black, but the carpet and wall are black too, and the red box has found the frog. The box covers only the biggest white patch.
-
-![The camera setup page: a crocheted frog in a red box labelled target, the matching pixels in white on the right, and the Hue, Saturation and Value bars underneath.](img/camera-setup.webp)
+1. Do a first run with the wheels off the ground.
+2. In the project folder on your laptop, run:
+   ```bash
+   pixi run follow-drive
+   ```
+3. Open <http://localhost:8000> to see what the robot sees.
+4. Move your object left and right, and watch the wheels.
+5. Put the robot on the floor. Press Ctrl+C to stop.
 
 > With `follow-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `follow.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
-Each change is saved as you make it. The range goes into `colour.json` on the Pi, and `follow-drive` uses it. Lighting changes the result, so tune again at a new venue.
+## How it decides
+
+This is the heart of `steer` in `follow.py`:
+
+```python
+error = (x + w / 2 - half) / half  # -1 (left edge) to 1 (right edge)
+turn = int(error * TURN_SPEED) if abs(error) > DEAD_ZONE else 0
+return FORWARD_SPEED + turn, FORWARD_SPEED - turn
+```
+
+`error` says how far the middle of the box is from the middle of the picture. The robot adds that turn to one wheel and takes it from the other, so it curves towards your object.
+
+## Try these
+
+Edit `follow.py` on the Pi with `nano follow.py`. Change one setting, then run `follow-drive` again.
+
+1. Raise `FORWARD_SPEED` from 25 to 35. Does it still find the object?
+2. Lower `TURN_SPEED` to 5, then raise it to 40. Which wobbles?
+3. Make `STOP_WIDTH` smaller. Does it stop nearer or further away?
+
+To put the file back as it was, run `git checkout follow.py` on the Pi.
+
+Next: [write your own programs](python.md).
