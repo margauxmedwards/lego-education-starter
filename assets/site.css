@@ -80,7 +80,9 @@ footer p{max-width:46rem;margin:.4rem 0}footer a{margin-right:1.2rem}
 .grid polyline,.arena polyline{fill:none;stroke:var(--frog);stroke-width:1.2}
 .me rect{fill:var(--ink)}.me path{fill:var(--box)}
 .pictures canvas{width:calc(50% - .5rem);max-width:11rem;height:auto;border-radius:.5rem}
-.code{background:var(--night);color:#f1f5ec;border-radius:.6rem;padding:.8rem;font:.82rem/2.1 ui-monospace,monospace;white-space:pre;overflow-x:auto}
+.code{background:var(--night);color:#f1f5ec;border-radius:.6rem;padding:.8rem;font:.82rem/2.1 ui-monospace,monospace}
+.code div{white-space:pre-wrap;padding-left:2ch;text-indent:-2ch}
+.code select{text-indent:0}
 .code span{color:#9fb093}.code select{font-size:.8rem;padding:0 .2rem}
 
 .more{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3rem;margin-top:4rem;background:var(--mist);padding:2rem;border-radius:1.2rem}
