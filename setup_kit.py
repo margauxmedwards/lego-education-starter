@@ -3,20 +3,24 @@ import legoeducation as le
 
 import kit
 
+# First letters are all different: g b r o y a p m
+LETTERS = {colour[0]: colour for colour in kit.COLOURS}
+
 
 def ask_cards():
     print("Enter your Connection Cards (up to two). With only one, press Enter on the second colour.")
-    print("Colours:", ", ".join(c.lower() for c in kit.COLOURS))
+    print("Colours:", ", ".join(f"{k.lower()} = {v.lower()}" for k, v in LETTERS.items()))
     cards = []
     while len(cards) < 2:
-        colour = input(f"\nCard {len(cards) + 1} colour: ").strip().upper()
+        colour = input(f"\nCard {len(cards) + 1} colour letter: ").strip().upper()
+        colour = LETTERS.get(colour, colour)  # full names work too
         if not colour:
             if cards:
                 return cards
             print("Enter at least one card.")
             continue
         if colour not in kit.COLOURS:
-            print("That is not one of the colours above.")
+            print("That is not one of the letters above.")
             continue
         number = input(f"Card {len(cards) + 1} number: ").strip()
         if not (number.isascii() and number.isdigit()):
