@@ -1,3 +1,32 @@
+// Windows / Mac / Linux switch, on pages with parts marked data-os. Without it, every part shows.
+(() => {
+  const title = document.querySelector('.doc main h1');
+  if (!title || !document.querySelector('main [data-os]')) return;
+  const names = {windows: 'Windows', mac: 'Mac', linux: 'Linux'};
+  const device = navigator.userAgent;
+  let chosen = /Mac|iPhone|iPad/.test(device) ? 'mac' : /Linux|X11|CrOS/.test(device) && !/Android/.test(device) ? 'linux' : 'windows';
+  try { const saved = localStorage.getItem('os'); if (Object.hasOwn(names, saved)) chosen = saved; } catch {}
+  const bar = document.createElement('div');
+  bar.className = 'os-switch';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Show steps for');
+  bar.append('My laptop is:');
+  const show = os => {
+    document.documentElement.dataset.show = os;
+    bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === os));
+  };
+  for (const [os, name] of Object.entries(names)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = os;
+    button.textContent = name;
+    button.onclick = () => { show(os); try { localStorage.setItem('os', os); } catch {} };
+    bar.append(button);
+  }
+  title.after(bar);
+  show(chosen);
+})();
+
 // Copy buttons on code blocks.
 document.querySelectorAll('main pre').forEach(pre => {
   if (!navigator.clipboard) return;

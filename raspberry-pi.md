@@ -24,7 +24,7 @@ Download Imager from the Raspberry Pi website, because older versions from a pac
 
 ## 2. Log in
 
-Put the card in the Pi, power it on and wait a few minutes for the first start. Then, in PowerShell on Windows or a terminal on Linux:
+Put the card in the Pi, power it on and wait a few minutes for the first start. Then, on your laptop, in <span data-os="windows">PowerShell (Windows):</span> <span data-os="mac linux">Terminal (Mac or Linux):</span>
 
 ```bash
 ssh yourname@team1pi.local

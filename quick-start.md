@@ -4,9 +4,11 @@ Everything runs on the Raspberry Pi: it uses the Pi's Bluetooth and the Pi's web
 
 Never used a terminal? Read [New to this?](first-time.md) first.
 
-The `pixi run` commands are the same on Windows and Linux. Only installing the tools is different.
+The `pixi run` commands are the same on Windows, Mac and Linux. Only installing the tools is different.
 
 ## Install the tools
+
+<div data-os="windows" markdown="1">
 
 **Windows:** open PowerShell from the Start menu and run:
 
@@ -15,6 +17,25 @@ winget install Git.Git
 winget install prefix-dev.pixi
 ```
 
+Windows 10 and 11 normally come with `ssh`. Type `ssh -V` to check.
+
+</div>
+
+<div data-os="mac" markdown="1">
+
+**Mac:** you need a Mac with an Apple chip (M1 or newer). Intel Macs will not work with this project as it is. Open Terminal and run these one at a time. The first one opens a window; click Install and wait for it to finish:
+
+```bash
+xcode-select --install
+curl -fsSL https://pixi.sh/install.sh | sh
+```
+
+`ssh` is already there. We have not tried these steps on a Mac yet, so [tell us](https://github.com/margauxmedwards/lego-education-starter/issues) if something does not work.
+
+</div>
+
+<div data-os="linux" markdown="1">
+
 **Linux:** open a terminal and run (this is for Ubuntu and Debian):
 
 ```bash
@@ -22,11 +43,13 @@ sudo apt install git curl openssh-client
 curl -fsSL https://pixi.sh/install.sh | sh
 ```
 
-Then **close the terminal and open a new one**, or it will not find the new commands. Windows 10 and 11 normally come with `ssh`; type `ssh -V` to check. There are [other ways to install pixi](https://pixi.sh/latest/installation/).
+</div>
+
+Then **close the terminal and open a new one**, or it will not find the new commands. There are [other ways to install pixi](https://pixi.sh/latest/installation/).
 
 ## Connect everything
 
-1. Open PowerShell on Windows, or a terminal on Linux.
+1. Open <span data-os="windows">PowerShell.</span> <span data-os="mac linux">Terminal.</span>
 2. Get this project:
    ```bash
    git clone https://github.com/margauxmedwards/lego-education-starter.git
@@ -36,7 +59,7 @@ Then **close the terminal and open a new one**, or it will not find the new comm
    ```bash
    pixi run setup-pi
    ```
-   The first run downloads everything, so it needs internet and takes a while. On Windows it can sit for a minute with nothing on the screen. Type your Pi login, such as `yourname@team1pi.local`, then its password. Nothing shows while you type the password. It then asks if you want an SSH key, so you do not need the password next time. Run it again to change Pi.
+   The first run downloads everything, so it needs internet and takes a while. <span data-os="windows">On Windows it can sit for a minute with nothing on the screen.</span> Type your Pi login, such as `yourname@team1pi.local`, then its password. Nothing shows while you type the password. It then asks if you want an SSH key, so you do not need the password next time. Run it again to change Pi.
 4. Set up your kit:
    ```bash
    pixi run setup

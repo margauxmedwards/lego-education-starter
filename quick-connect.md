@@ -31,7 +31,7 @@ Open <http://localhost:8765>. Press Ctrl+C to stop.
 
 ## Set up a shortcut
 
-Add this to the file `~/.ssh/config` on your laptop (create the file if it is not there). On Windows that is `C:\Users\you\.ssh\config`, and Notepad may add `.txt` to the name, which stops it working:
+Add this to the file `~/.ssh/config` on your laptop (create the file if it is not there). <span data-os="windows">On Windows that is `C:\Users\you\.ssh\config`, and Notepad may add `.txt` to the name, which stops it working.</span>
 
 ```text
 Host team1pi
@@ -40,7 +40,7 @@ Host team1pi
     LocalForward 8765 localhost:8000
 ```
 
-Now `ssh team1pi` logs in and opens the tunnel. To log in and start the program in one command, which works in PowerShell and in a Linux terminal:
+Now `ssh team1pi` logs in and opens the tunnel. To log in and start the program in one command, which works the same on Windows, Mac and Linux:
 
 ```bash
 ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run camera-setup'

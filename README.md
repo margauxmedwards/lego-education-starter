@@ -1,6 +1,6 @@
 # LEGO Education for robots: using the kits beyond the classroom
 
-Drive a LEGO® Education Computer Science & AI kit with Python and Bluetooth, from a Raspberry Pi with a webcam. Your programs run on the Pi; your Windows or Linux laptop only starts them and shows their web pages. The Pi does the job of the hub: it reads sensors over Bluetooth, runs your program and tells the motors what to do.
+Drive a LEGO® Education Computer Science & AI kit with Python and Bluetooth, from a Raspberry Pi with a webcam. Your programs run on the Pi; your Windows, Mac or Linux laptop only starts them and shows their web pages. The Pi does the job of the hub: it reads sensors over Bluetooth, runs your program and tells the motors what to do.
 
 **Read it as a website:** <https://edwardsm.me/lego-education-starter/>
 

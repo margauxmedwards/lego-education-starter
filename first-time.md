@@ -17,8 +17,9 @@ Most early problems come from typing in the wrong one. Look at the start of the 
 
 | The line starts with | You are in | What to type there |
 |---|---|---|
-| `PS C:\Users\sam>` | the **terminal** on a Windows laptop | commands, such as `pixi run connect` |
-| `sam@laptop:~$` | the **terminal** on a Linux laptop | the same commands |
+| <span data-os="windows">`PS C:\Users\sam>`</span> | the **terminal** on a Windows laptop | commands, such as `pixi run connect` |
+| <span data-os="mac">`sam@MacBook ~ %`</span> | the **terminal** on a Mac | commands, such as `pixi run connect` |
+| <span data-os="linux">`sam@laptop:~$`</span> | the **terminal** on a Linux laptop | commands, such as `pixi run connect` |
 | `yourname@team1pi:~ $` | the terminal **on the Pi** | commands for the Pi |
 | `>>>` | **Python** | Python code, such as `print("hello")` |
 
@@ -29,16 +30,29 @@ Unless a page says "on the Pi", type commands in the terminal on your laptop.
 
 ## Open the terminal
 
-- **Windows:** click Start, type `powershell` and press Enter.
-- **Linux:** press Ctrl+Alt+T, or look for Terminal in your apps.
+<div data-os="windows" markdown="1">
+
+**Windows:** click Start, type `powershell` and press Enter.
+
+</div>
+<div data-os="mac" markdown="1">
+
+**Mac:** press Command+Space, type `terminal` and press Enter.
+
+</div>
+<div data-os="linux" markdown="1">
+
+**Linux:** press Ctrl+Alt+T, or look for Terminal in your apps.
+
+</div>
 
 Some tips:
 
 - Type or paste **one line at a time**, then press Enter.
 - Wait for the start of the line to come back before you type the next command. Some commands take a few minutes the first time.
-- To paste, right-click in PowerShell, or press Ctrl+Shift+V on Linux.
+- To paste: <span data-os="windows">right-click in PowerShell.</span> <span data-os="mac">press Command+V on a Mac.</span> <span data-os="linux">press Ctrl+Shift+V on Linux.</span>
 - Nothing shows while you type a password. It is still working.
-- **Ctrl+C stops a running program.** Hold Ctrl and press C. Use it if the robot is heading for trouble.
+- **Ctrl+C stops a running program.** Hold Ctrl and press C. <span data-os="mac">On a Mac this is the Control key, not Command.</span> Use it if the robot is heading for trouble.
 
 ## Set up once
 
@@ -55,8 +69,8 @@ You can copy this into an email:
 
 > We are running a robotics activity with a LEGO Education kit and a Raspberry Pi. Could you please:
 >
-> - install Git and pixi on our laptops (on Windows: `winget install Git.Git` and `winget install prefix-dev.pixi`)
-> - check that `ssh` works in PowerShell
+> - install Git and [pixi](https://pixi.sh/latest/installation/) on our laptops<span data-os="windows">, on Windows with `winget install Git.Git` and `winget install prefix-dev.pixi`</span>
+> - check that `ssh` works in <span data-os="windows">PowerShell</span><span data-os="mac linux"> the terminal</span>
 > - allow the laptops to reach github.com, pixi.sh, conda.anaconda.org and pypi.org for the first set-up
 > - put the laptops and the Raspberry Pi on a network where devices can connect to each other, using SSH (port 22)
 

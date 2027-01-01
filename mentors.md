@@ -4,7 +4,7 @@
 
 - A kit with any of: Single Motor, Double Motor, Color Sensor, Controller.
 - The kit's Connection Card, with your devices [set up on it](cards.md).
-- A Windows or Linux laptop with [git and pixi](quick-start.md#install-the-tools). The Pi's Bluetooth does the work, not the laptop's.
+- A Windows, Mac (Apple chip) or Linux laptop with [git and pixi](quick-start.md#install-the-tools). The Pi's Bluetooth does the work, not the laptop's.
 - A Raspberry Pi 4, a 16 GB or larger SD card and a USB webcam.
 
 **Only used the Python `>>>` window before?** [New to this?](first-time.md) explains the rest in plain words, and has a list to send to your school's IT team.
@@ -25,7 +25,7 @@ This guide came from work with one kit and a Raspberry Pi 4 running 64-bit Raspb
 |---|---|
 | Windows 11 | `setup-pi`, and running the programs on the Pi from PowerShell |
 | Ubuntu Linux | Logging in to the Pi by hand with `ssh`. `setup-pi` has not been tried. |
-| macOS | Nothing yet, although `pixi.toml` includes it |
+| Mac | Nothing yet. The guide has steps for Macs with an Apple chip. |
 
 Before you rely on it:
 
