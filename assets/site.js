@@ -20,37 +20,97 @@ document.querySelectorAll('main pre').forEach(pre => {
 const sim = document.getElementById('sim');
 if (sim) {
   const FORWARD = 25, TURN = 20, DEAD_ZONE = 0.15, STOP_WIDTH = 0.4;
-  const view = sim.querySelector('.view'), frog = sim.querySelector('.frog');
-  const pos = sim.querySelector('#pos'), size = sim.querySelector('#size');
+  // Pretend-world sizes: these are for the drawing, not measured from the robot.
+  const HALF_VIEW = Math.tan(35 * Math.PI / 180), FROG = 7, TRACK = 11, SCALE = 0.45, W = 100, H = 64;
+  const floor = sim.querySelector('.floor'), bot = sim.querySelector('.bot'), toy = sim.querySelector('.toy');
+  const trail = sim.querySelector('.trail'), view = sim.querySelector('.view'), seen = view.querySelector('.frog');
+  let robot, frog, path, speeds, running = false, last = 0;
 
-  function update() {
-    const width = size.value / 100;
-    const centre = width / 2 + (pos.value / 100) * (1 - width);
-    frog.style.width = width * 100 + '%';
-    frog.style.left = (centre - width / 2) * 100 + '%';
-    const error = (centre - 0.5) * 2;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  // Where the frog appears in the picture, as fractions of its width. null = not in view.
+  function look() {
+    const dx = frog.x - robot.x, dy = frog.y - robot.y;
+    const ahead = dx * Math.cos(robot.a) + dy * Math.sin(robot.a) - 4;
+    const side = dy * Math.cos(robot.a) - dx * Math.sin(robot.a);
+    if (ahead < 1) return null;
+    const centre = 0.5 + side / ahead / HALF_VIEW / 2, width = FROG / ahead / HALF_VIEW / 2;
+    const x = Math.max(0, centre - width / 2), w = Math.min(1, centre + width / 2) - x;
+    return w > 0.02 ? { x, w } : null;
+  }
+
+  function steer(box) {
+    if (!box || box.w >= STOP_WIDTH) return [0, 0];
+    const error = (box.x + box.w / 2 - 0.5) * 2;
     const turn = Math.abs(error) > DEAD_ZONE ? Math.trunc(error * TURN) : 0;
-    const close = width >= STOP_WIDTH;
-    const speeds = close ? [0, 0] : [FORWARD + turn, FORWARD - turn];
-    ['l', 'r'].forEach((side, i) => {
-      sim.querySelector(`#${side}bar`).style.width = speeds[i] / (FORWARD + TURN) * 100 + '%';
-      sim.querySelector(`#${side}val`).textContent = speeds[i];
+    return [FORWARD + turn, FORWARD - turn];
+  }
+
+  function draw(box) {
+    bot.setAttribute('transform', `translate(${robot.x} ${robot.y}) rotate(${robot.a * 180 / Math.PI})`);
+    toy.setAttribute('x', frog.x - 4.5);
+    toy.setAttribute('y', frog.y - 5);
+    trail.setAttribute('points', path.join(' '));
+    seen.hidden = !box;
+    if (box) { seen.style.left = box.x * 100 + '%'; seen.style.width = box.w * 100 + '%'; }
+    ['l', 'r'].forEach((s, i) => {
+      sim.querySelector(`#${s}bar`).style.width = speeds[i] / (FORWARD + TURN) * 100 + '%';
+      sim.querySelector(`#${s}val`).textContent = speeds[i];
     });
-    sim.querySelector('#says').textContent = close ? 'Close enough. The robot stops.'
-      : turn < 0 ? 'Frog is to the left, so the right wheel goes faster.'
-      : turn > 0 ? 'Frog is to the right, so the left wheel goes faster.'
+    const [l, r] = speeds;
+    sim.querySelector('#says').textContent = !box ? "Can't see the frog, so the robot waits. Drag it into view."
+      : box.w >= STOP_WIDTH ? 'Close enough. The robot stops.'
+      : l < r ? 'Frog is to the left, so the right wheel goes faster.'
+      : l > r ? 'Frog is to the right, so the left wheel goes faster.'
       : 'Frog is ahead. Drive straight.';
   }
 
-  function drag(event) {
-    const box = view.getBoundingClientRect(), width = size.value / 100;
-    const x = (event.clientX - box.left) / box.width;
-    pos.value = Math.max(0, Math.min(1, (x - width / 2) / (1 - width))) * 100;
-    update();
+  function step(time) {
+    const dt = Math.min(0.05, (time - last) / 1000 || 0);
+    last = time;
+    const box = look();
+    speeds = steer(box);
+    const [l, r] = speeds, v = (l + r) / 2 * SCALE;
+    robot.a += (l - r) / TRACK * SCALE * dt;
+    robot.x = clamp(robot.x + v * Math.cos(robot.a) * dt, 6, W - 6);
+    robot.y = clamp(robot.y + v * Math.sin(robot.a) * dt, 6, H - 6);
+    if (l || r) { path.push(`${robot.x.toFixed(1)},${robot.y.toFixed(1)}`); if (path.length > 240) path.shift(); }
+    draw(box);
+    running = Boolean(l || r);
+    if (running) requestAnimationFrame(step);
   }
-  view.addEventListener('pointerdown', e => { view.setPointerCapture(e.pointerId); drag(e); });
-  view.addEventListener('pointermove', e => { if (view.hasPointerCapture(e.pointerId)) drag(e); });
-  pos.oninput = size.oninput = update;
+
+  function go() {
+    if (!running) { running = true; last = 0; requestAnimationFrame(step); }
+  }
+
+  function reset(drive) {
+    robot = { x: 16, y: 46, a: -0.25 };
+    frog = { x: 78, y: 22 };
+    path = [];
+    speeds = steer(look());
+    draw(look());
+    if (drive) go();
+  }
+
+  function place(x, y) {
+    frog = { x: clamp(x, 4, W - 4), y: clamp(y, 5, H - 4) };
+    speeds = steer(look());
+    draw(look());
+    go();
+  }
+
+  function drag(event) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(floor.getScreenCTM().inverse());
+    place(point.x, point.y);
+  }
+  floor.addEventListener('pointerdown', e => { floor.setPointerCapture(e.pointerId); drag(e); });
+  floor.addEventListener('pointermove', e => { if (floor.hasPointerCapture(e.pointerId)) drag(e); });
+  floor.addEventListener('keydown', e => {
+    const move = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];
+    if (move) { e.preventDefault(); place(frog.x + move[0], frog.y + move[1]); }
+  });
+  sim.querySelector('#reset').onclick = () => reset(true);
   sim.querySelector('#mask').onchange = e => view.classList.toggle('masked', e.target.checked);
-  update();
+  reset(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 }

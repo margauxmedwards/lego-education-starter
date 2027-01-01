@@ -11,22 +11,35 @@ home: true
   </div>
 
   <div class="sim" id="sim">
-    <div class="view" aria-label="A pretend camera view. Drag the frog to see what the robot would do.">
+    <svg class="floor" viewBox="0 0 100 64" tabindex="0" role="application" aria-label="A robot on the floor, seen from above. Drag the frog, or use the arrow keys, and the robot drives to it.">
+      <polyline class="trail" points=""/>
+      <g class="bot">
+        <path class="sight" d="M4 0 L34 -21 L34 21 Z"/>
+        <rect x="-6.5" y="-6.6" width="7" height="2.6" rx=".8" fill="#0b0d0a" stroke="#6b7566" stroke-width=".3"/>
+        <rect x="-6.5" y="4" width="7" height="2.6" rx=".8" fill="#0b0d0a" stroke="#6b7566" stroke-width=".3"/>
+        <circle cx="-8" cy="-2.5" r="1" fill="#9aa394"/><circle cx="-8" cy="2.5" r="1" fill="#9aa394"/>
+        <rect x="-8" y="-4" width="12" height="8" rx="1" fill="#e9ece6"/>
+        <rect x="-6.5" y="-3" width="7" height="6" rx=".5" fill="#1f8a55"/><rect x="-4" y="-1.2" width="2.4" height="2.4" fill="#c9ced6"/>
+        <rect x="2.6" y="-5" width="2.4" height="10" rx="1" fill="#20242b" stroke="#6b7566" stroke-width=".3"/><circle cx="4.4" cy="0" r=".9" fill="#7fb2ff"/>
+      </g>
+      <image class="toy" href="img/frog-cut.webp" width="9" height="9.9"/>
+      <text x="2" y="5">Drag the frog</text>
+    </svg>
+    <div class="view" aria-label="What the robot's camera sees">
       <div class="deadzone"></div>
-      <div class="frog"><img src="img/frog-cut.webp" alt="Crocheted green frog" draggable="false"></div>
-      <span class="hint">Drag the frog</span>
+      <div class="frog"><img src="img/frog-cut.webp" alt="" draggable="false"></div>
+      <span class="hint">Robot's camera</span>
     </div>
     <div class="controls">
-      <label>Left or right <input type="range" id="pos" min="0" max="100" value="72"></label>
-      <label>Further or closer <input type="range" id="size" min="12" max="48" value="22"></label>
-      <label class="check"><input type="checkbox" id="mask"> Show only what matches the colour</label>
+      <label><input type="checkbox" id="mask"> Show only what matches the colour</label>
+      <button type="button" id="reset">Start again</button>
     </div>
     <div class="wheels">
-      <div><span>Left wheel</span><i><b id="lbar"></b></i><output id="lval">25</output></div>
-      <div><span>Right wheel</span><i><b id="rbar"></b></i><output id="rval">25</output></div>
+      <div><span>Left wheel</span><i><b id="lbar"></b></i><output id="lval">0</output></div>
+      <div><span>Right wheel</span><i><b id="rbar"></b></i><output id="rval">0</output></div>
     </div>
-    <p class="says" id="says" aria-live="polite"></p>
-    <p class="note">A simulation using the same steering rule and speeds as <a href="colour-follower.html">the real program</a>.</p>
+    <p class="says" id="says"></p>
+    <p class="note">A simulation using the same steering rule as <a href="colour-follower.html">the real program</a>. A real robot also has camera delay and changing light to cope with.</p>
   </div>
 </section>
 
