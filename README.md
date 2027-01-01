@@ -16,7 +16,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 ### Things to sort out early
 
-- **Give each team its own Connection Card.** A program that connects to "the first motor it finds" can take over another team's robot. Every script here that connects to the kit reads your card from `settings.py`.
+- **Give each team its own Connection Card.** A program that connects to "the first motor it finds" can take over another team's robot. Every script here that connects to the kit uses the cards saved by `pixi run setup`.
 - **Update the hardware** before the first session by connecting each device once at [code.legoeducation.com](https://code.legoeducation.com).
 - **One computer at a time.** Quit the program on the laptop before running it on the Pi.
 - **Motors start without warning.** Have students hold the robot off the table, or give it clear space, the first time they run anything.
@@ -49,21 +49,19 @@ We used it for three reasons:
    git clone https://github.com/margauxmedwards/lego-education-starter.git
    cd lego-education-starter
    ```
-3. Open `settings.py` and fill in your card's colour and number:
-   ```python
-   CARD_COLOR = "AZURE"
-   CARD_SERIAL = "0049"
-   ```
-4. Switch on your devices and run:
+3. Set up your kit:
    ```bash
-   pixi run test-kit
+   pixi run setup
    ```
-   The first run downloads everything, so it needs internet and takes a while. Nothing moves. Each device should say `connected`, and any you do not have will say `not found`.
+   The first run downloads everything, so it needs internet and takes a while. It asks for the colour and number of each Connection Card you want to use (a kit may have two), then checks what connects. Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
+
+Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, or `pixi run test-kit` to repeat the check.
 
 ## The examples
 
 | Command | What it does | Needs |
 |---|---|---|
+| `pixi run setup` | Saves your cards and checks the connection | Any device |
 | `pixi run test-kit` | Checks the connection | Any device |
 | `pixi run spin` | Turns the motor once | Single Motor |
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
@@ -115,9 +113,8 @@ curl -fsSL https://pixi.sh/install.sh | sh
 source ~/.bashrc
 git clone https://github.com/margauxmedwards/lego-education-starter.git
 cd lego-education-starter
-nano settings.py          # add your card
 /usr/sbin/rfkill unblock bluetooth
-pixi run test-kit
+pixi run setup
 ```
 
 Our Pi started with Bluetooth blocked, which the `rfkill` line fixes.
@@ -152,7 +149,7 @@ This library only talks to the four LEGO devices, and you cannot plug other sens
 
 ## Writing your own program
 
-Use `kit.connect` so that you only ever connect to your own card:
+Use `kit.connect` so that you only ever connect to your own cards:
 
 ```python
 import legoeducation as le
@@ -173,7 +170,7 @@ Save your program in the project folder, so `import kit` works, and run it with 
 
 | What you see | Try |
 |---|---|
-| `not found` | Switch the device off and on. Check the card in `settings.py`. Quit other programs using the kit. Update the firmware. |
+| `not found` | Switch the device off and on. Check your cards with `pixi run setup`. Quit other programs using the kit. Update the firmware. |
 | `Could not open the webcam` | Check it is plugged in and no other program is using it. Change `CAMERA` in `settings.py`. |
 | Black camera picture | Change `CAMERA` in `settings.py`, or check for a privacy shutter. |
 | No box around your object | Tune the sliders, or bring the object closer. |
