@@ -4,6 +4,8 @@ Drive a LEGO® Education Computer Science & AI kit with Python and Bluetooth, fr
 
 **Read it as a website:** <https://edwardsm.me/lego-education-starter/>
 
+<img src="docs/img/chase.gif" width="240" alt="The robot turning and driving towards the crocheted frog as it is moved around the carpet.">
+
 It is a community guide. It is not produced or endorsed by the LEGO Group, and it is not a competition rule. Check your league's current rules before building a robot around this.
 
 ![The webcam plugs into a Raspberry Pi, which talks to the LEGO devices over Bluetooth. You control the Pi from a laptop over Wi-Fi.](docs/img/system.svg)

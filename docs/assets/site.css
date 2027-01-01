@@ -128,3 +128,7 @@ blockquote{margin:1.2rem 0;padding:.1rem 1rem;background:#fff7d6;border-radius:.
 .top nav ol{display:flex;flex-wrap:wrap;gap:.2rem;margin:0;padding:0;list-style:none}
 .top nav ol b{display:inline-block;min-width:1.4em;text-align:center;border-radius:1em;background:var(--frog);color:var(--ink)}
 .top nav.extras{font-size:.85rem}
+
+/* The video of the real robot: tall, so keep it phone-sized */
+video.demo{display:block;margin:1rem auto;width:min(22rem,100%);height:auto;border-radius:.8rem;background:#11160f}
+.real{text-align:center}

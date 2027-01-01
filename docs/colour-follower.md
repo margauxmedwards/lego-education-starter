@@ -8,6 +8,10 @@ Now the robot drives to the colour you tuned in [step 7](camera.md).
 
 The robot looks for the frog's green wool. Any object with a strong colour that stands out from the room will work.
 
+## Watch it go
+
+<video class="demo" controls muted loop playsinline preload="metadata" poster="img/chase-poster.jpg" width="478" height="850" aria-label="The real robot turning and driving towards the crocheted frog as it is moved around the carpet"><source src="img/chase.mp4" type="video/mp4"></video>
+
 ## How ours is built
 
 | Front | Side | Top |
