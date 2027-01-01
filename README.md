@@ -17,7 +17,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 | [Start on a laptop](quick-start.md) | Install, connect and run the examples |
 | [Connect to a Raspberry Pi](raspberry-pi.md) | Set up a Pi with no screen |
 | [Quick connect](quick-connect.md) | Open the Pi's camera in your browser with one command |
-| [Frog robot](frog-robot.md) | Make a robot drive to a green object |
+| [Colour follower](colour-follower.md) | Make a robot drive to a green object |
 | [Write your own programs](python.md) | Cheat sheet and challenges |
 | [Troubleshooting](troubleshooting.md) | Fix common problems |
 

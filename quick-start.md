@@ -1,4 +1,4 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Frog robot](frog-robot.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
+[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
 
 # Start on a laptop
 
@@ -58,7 +58,7 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 
 `cards.json` is listed in `.gitignore`, so a team's cards are not committed, and `git pull` does not overwrite them. Each computer needs its own setup: doing it on a laptop does not set up the Pi.
 
-![Run setup, switch on your devices, run connect, tune with frog, then drive with frog-drive.](img/setup-steps.svg)
+![Run setup, switch on your devices, run connect, tune with follow, then drive with follow-drive.](img/setup-steps.svg)
 
 ## The examples
 
@@ -69,9 +69,9 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 | `pixi run connect` | Checks the connection | Any device |
 | `pixi run spin` | Turns the motor once | Single Motor |
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
-| `pixi run frog` | Finds a green object with the webcam | Webcam |
-| `pixi run frog-drive` | Also drives to it and stops when close | Webcam, Double Motor |
+| `pixi run follow` | Finds a green object with the webcam | Webcam |
+| `pixi run follow-drive` | Also drives to it and stops when close | Webcam, Double Motor |
 
 LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation) lists everything each device can do.
 
-To tune the camera colour and drive to an object, see [Frog robot](frog-robot.md).
+To tune the camera colour and drive to an object, see [Colour follower](colour-follower.md).

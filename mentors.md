@@ -1,4 +1,4 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Frog robot](frog-robot.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
+[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
 
 # For mentors
 
@@ -37,7 +37,7 @@ A suggested order, not yet tried with a class. Do the Pi setup yourself beforeha
 | 2. Move | Run `spin`, then change the number of degrees | They can predict what the motor will do |
 | 3. Sense | Print a sensor or lever value in a loop | They can say what the numbers mean |
 | 4. Combine | Use a reading to control a motor | The robot reacts without anyone typing |
-| 5. See | Tune `frog`, then try `frog-drive` | They can explain why the HSV range matters |
+| 5. See | Tune `follow`, then try `follow-drive` | They can explain why the HSV range matters |
 
 ## Before a competition
 

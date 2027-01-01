@@ -1,4 +1,4 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Frog robot](frog-robot.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
+[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
 
 # Write your own programs
 
@@ -77,7 +77,7 @@ Save your program in the project folder, so `import kit` works, and run it with 
 
 ## Adding your own sensors
 
-This library only talks to the four LEGO devices, and you cannot plug other sensors into them. Connect your sensor to the computer instead, as the webcam is here, or through a board such as an Arduino or micro:bit over USB (`pixi add --pypi pyserial`). The program is then a loop: read the sensor, decide, command the motors. `frog.py` is an example.
+This library only talks to the four LEGO devices, and you cannot plug other sensors into them. Connect your sensor to the computer instead, as the webcam is here, or through a board such as an Arduino or micro:bit over USB (`pixi add --pypi pyserial`). The program is then a loop: read the sensor, decide, command the motors. `follow.py` is an example.
 
 ## Challenges for teams
 
@@ -88,8 +88,8 @@ Roughly easiest first.
 3. **Red light:** drive until the Color Sensor sees red.
 4. **Remote control:** change `drive.py` so one lever sets speed and the other steers.
 5. **Straight line:** use `imu_device.yaw` to correct the robot when it drifts.
-6. **Celebrate:** make `frog.py` beep once when it reaches the frog.
-7. **Search party:** make the robot turn slowly until it sees the frog, then drive to it.
+6. **Celebrate:** make `follow.py` beep once when it reaches the object.
+7. **Search party:** make the robot turn slowly until it sees its target, then drive to it.
 
 Here is a start on challenge 2. It has not been run on a robot.
 

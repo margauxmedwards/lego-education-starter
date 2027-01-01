@@ -1,17 +1,17 @@
-[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Frog robot](frog-robot.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
+[Home](README.md) · [Mentors](mentors.md) · [Cards](cards.md) · [Laptop](quick-start.md) · [Raspberry Pi](raspberry-pi.md) · [Quick connect](quick-connect.md) · [Colour follower](colour-follower.md) · [Python](python.md) · [Troubleshooting](troubleshooting.md)
 
 # Quick connect: SSH and a web page
 
 The Pi has no screen, so the program shows its camera as a web page. SSH carries that page to your laptop. [Connect to the Pi](raspberry-pi.md) first.
 
-![Your browser connects to port 8765 on the laptop. SSH carries it, encrypted, to port 8000 on the Pi, where frog.py is listening.](img/tunnel.svg)
+![Your browser connects to port 8765 on the laptop. SSH carries it, encrypted, to port 8000 on the Pi, where follow.py is listening.](img/tunnel.svg)
 
 ## By hand
 
 ```bash
 ssh -L 8765:localhost:8000 yourname@team1pi.local
 cd lego-education-starter
-pixi run frog
+pixi run follow
 ```
 
 Open <http://localhost:8765>. Press Ctrl+C to stop.
@@ -32,14 +32,14 @@ Host team1pi
 Now `ssh team1pi` logs in and opens the tunnel. To log in and start the program in one command:
 
 ```bash
-ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run frog'
+ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run follow'
 ```
 
-Replace `frog` with `frog-drive` to drive. `-t` makes Ctrl+C reach the program. Only one login at a time can use port 8765.
+Replace `follow` with `follow-drive` to drive. `-t` makes Ctrl+C reach the program. Only one login at a time can use port 8765.
 
 ## How the web page is built
 
-`frog.py` runs a small web server using only Python's standard library. It answers three requests:
+`follow.py` runs a small web server using only Python's standard library. It answers three requests:
 
 | Request | What it returns |
 |---|---|

@@ -1,7 +1,7 @@
 """Find a green blob with the webcam, and watch it in a web browser.
 
-pixi run frog          camera and HSV sliders
-pixi run frog-drive    Double Motor also drives to the blob and stops close to it
+pixi run follow          camera and HSV sliders
+pixi run follow-drive    Double Motor also drives to the blob and stops close to it
 Open http://localhost:8000 to watch. Ctrl+C in the terminal quits.
 """
 import json
@@ -18,7 +18,7 @@ import numpy as np
 
 import settings
 
-# HSV range for "frog green" (OpenCV hue runs 0-179). Tune these for your frog and lighting.
+# Starting HSV range for a green object (OpenCV hue runs 0-179). Tune these for your object and lighting.
 LOWER = np.array([35, 80, 50])
 UPPER = np.array([85, 255, 255])
 MIN_AREA = 500       # ignore blobs smaller than this many pixels
@@ -28,7 +28,7 @@ DEAD_ZONE = 0.15     # don't steer when the blob is this close to the centre
 STOP_WIDTH = 0.4     # stop when the blob fills this much of the picture width
 
 
-SAVED = Path(__file__).with_name("frog_colour.json")
+SAVED = Path(__file__).with_name("colour.json")
 if SAVED.exists():
     LOWER, UPPER = (np.array(v) for v in json.loads(SAVED.read_text()))
 
@@ -83,7 +83,7 @@ def steer(box, frame_width):
 latest_jpeg = None
 
 PAGE = """<!doctype html>
-<meta charset="utf-8"><title>Frog finder</title>
+<meta charset="utf-8"><title>Colour follower</title>
 <style>body{font-family:sans-serif;margin:1em}img{max-width:100%}
 label{display:flex;gap:1em;align-items:center;max-width:40em;margin:.3em 0}
 label span{width:4em}input{flex:1}output{width:3em}</style>
@@ -192,7 +192,7 @@ def main(drive):
             if box:
                 x, y, w, h = box
                 cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)
-                cv2.putText(frame, "frog", (x, y - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
+                cv2.putText(frame, "target", (x, y - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
             if motors:
                 left, right = steer(box, frame.shape[1])
                 if left or right:

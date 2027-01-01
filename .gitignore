@@ -1,4 +1,4 @@
 .pixi/
 __pycache__/
-frog_colour.json
+colour.json
 cards.json
