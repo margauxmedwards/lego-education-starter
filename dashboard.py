@@ -109,7 +109,9 @@ async function update() {
       return card;
     }));
   } catch (e) {
-    document.querySelector("main").replaceChildren(make("p", "The dashboard has stopped."));
+    document.querySelector("main").replaceChildren(
+      make("p", "The dashboard has stopped. Start it again, then reload this page."));
+    return;  // stop asking, so SSH does not keep printing errors
   }
   setTimeout(update, 250);
 }
