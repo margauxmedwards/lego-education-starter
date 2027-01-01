@@ -1,0 +1,187 @@
+# LEGO Education + Python: a starter guide for teams and mentors
+
+This guide gets a LEGO® Education Computer Science & AI kit running from Python, first on a laptop and then on a Raspberry Pi with a webcam. The computer does the job of the hub: it reads sensors over Bluetooth, runs your program and tells the motors what to do.
+
+It is a community guide. It is not produced or endorsed by the LEGO Group, and it is not a competition rule. Check your league's current rules before building a robot around this.
+
+## For mentors
+
+### What your team needs
+
+- A kit with any of: Single Motor, Double Motor, Color Sensor, Controller.
+- The kit's Connection Card, with your devices set up on it (follow LEGO's instructions for the kit).
+- A computer with Bluetooth. Chromebooks will not work, because their Linux environment cannot reach Bluetooth.
+- [pixi](https://pixi.sh) and git.
+- For the robot stage: a Raspberry Pi 4, a 16 GB or larger SD card and a USB webcam.
+
+### Things to sort out early
+
+- **Give each team its own Connection Card.** A program that connects to "the first motor it finds" can take over another team's robot. Every script here that connects to the kit reads your card from `settings.py`.
+- **Update the hardware** before the first session by connecting each device once at [code.legoeducation.com](https://code.legoeducation.com).
+- **One computer at a time.** Quit the program on the laptop before running it on the Pi.
+- **Motors start without warning.** Have students hold the robot off the table, or give it clear space, the first time they run anything.
+- **Passwords stay out of the code.** Never commit Wi-Fi or Pi passwords to git.
+
+### What has been tried
+
+This guide came from one afternoon's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
+
+- The Connection Card filtering in these scripts has not been tested on hardware yet.
+- Windows and macOS are included in `pixi.toml` but have not been tried.
+- On the Pi, the browser view was tried with the camera only, without motors.
+- Running on battery, with several kits nearby, or for the length of a match has not been tried.
+
+## What is pixi, and why use it?
+
+[pixi](https://pixi.sh) installs the right version of Python and the libraries for a project into a folder inside that project. The list of what to install is in `pixi.toml`, and the exact versions are recorded in `pixi.lock`.
+
+We used it for three reasons:
+
+- LEGO's instructions ask for Python 3.14. Our laptop had 3.12, and pixi provided 3.14 without changing the system's Python.
+- The same project folder works on the laptop and the Pi, which have different processors.
+- Students type one command, such as `pixi run spin`, and do not need to manage virtual environments.
+
+## Quick start
+
+1. [Install pixi](https://pixi.sh/latest/#installation), then open a new terminal.
+2. Get this project:
+   ```bash
+   git clone https://github.com/margauxmedwards/lego-education-starter.git
+   cd lego-education-starter
+   ```
+3. Open `settings.py` and fill in your card's colour and number:
+   ```python
+   CARD_COLOR = "AZURE"
+   CARD_SERIAL = "0049"
+   ```
+4. Switch on your devices and run:
+   ```bash
+   pixi run test-kit
+   ```
+   The first run downloads everything, so it needs internet and takes a while. Nothing moves. Each device should say `connected`, and any you do not have will say `not found`.
+
+## The examples
+
+| Command | What it does | Needs |
+|---|---|---|
+| `pixi run test-kit` | Checks the connection | Any device |
+| `pixi run spin` | Turns the motor once | Single Motor |
+| `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
+| `pixi run frog` | Finds a green object with the webcam | Webcam |
+| `pixi run frog-drive` | Also turns towards it | Webcam, Double Motor |
+| `pixi run frog-web` | Camera view in a web browser | Webcam |
+| `pixi run frog-web-drive` | Browser view with motors | Webcam, Double Motor |
+
+LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation) lists everything each device can do.
+
+### Tuning the colour
+
+`pixi run frog` opens the camera view, a black-and-white view of what matches, and sliders for the minimum and maximum of hue, saturation and value (HSV).
+
+1. Start wide: H 25 to 95, S 30 to 255, V 30 to 255. Your object should turn white.
+2. Raise S min until most of the background turns black.
+3. Raise V min to remove dark patches.
+4. Narrow H until mainly your object is left. Green is roughly 35 to 85.
+
+Press `q` to save. The range goes into `frog_colour.json` on that computer, and the other `frog` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see below). Lighting changes the result, so tune again at a new venue.
+
+## Moving to a Raspberry Pi
+
+You do not need a screen or keyboard for the Pi.
+
+### 1. Write the SD card
+
+Writing erases the card. In [Raspberry Pi Imager](https://www.raspberrypi.com/software/), choose your Pi model and **Raspberry Pi OS (64-bit)**. An older or 32-bit system will not run this project. In the customisation settings:
+
+- give each Pi its own hostname, such as `team1pi`
+- set a username and a password you will remember
+- enter the Wi-Fi details
+- enable SSH
+
+Put the card in the Pi, power it on and wait a few minutes for the first start.
+
+### 2. Log in and install
+
+From your laptop, with your own username and hostname:
+
+```bash
+ssh yourname@team1pi.local
+```
+
+Then on the Pi:
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+source ~/.bashrc
+git clone https://github.com/margauxmedwards/lego-education-starter.git
+cd lego-education-starter
+nano settings.py          # add your card
+/usr/sbin/rfkill unblock bluetooth
+pixi run test-kit
+```
+
+Our Pi started with Bluetooth blocked, which the `rfkill` line fixes.
+
+### 3. See the camera
+
+Plug the webcam into the Pi. There are two ways to see what it sees.
+
+**Browser view (use this for driving).** Log out, then log in again with a tunnel:
+
+```bash
+ssh -L 8765:localhost:8000 yourname@team1pi.local
+cd lego-education-starter
+pixi run frog-web
+```
+
+Open <http://localhost:8765> on your laptop. That command is camera only. To move the motors as well, run `pixi run frog-web-drive`. Press Ctrl+C to stop. The stream is only reachable through your SSH login.
+
+**Windows with sliders (use this for tuning).** On a Linux laptop:
+
+```bash
+ssh -Y yourname@team1pi.local
+cd lego-education-starter
+pixi run frog
+```
+
+This lags badly over Wi-Fi, which is why the browser view exists. Windows and macOS need extra software (an X server) for `ssh -Y`.
+
+## Adding your own sensors
+
+This library only talks to the four LEGO devices, and you cannot plug other sensors into them. Connect your sensor to the computer instead, as the webcam is here, or through a board such as an Arduino or micro:bit over USB (`pixi add --pypi pyserial`). The program is then a loop: read the sensor, decide, command the motors. `frog.py` is an example.
+
+## Writing your own program
+
+Use `kit.connect` so that you only ever connect to your own card:
+
+```python
+import legoeducation as le
+
+import kit
+
+motor = kit.connect(le.SingleMotor)
+if not motor.connected:
+    raise SystemExit("Single Motor not found")
+
+motor.motor_run_for_degrees(360)
+motor.disconnect()
+```
+
+Save your program in the project folder, so `import kit` works, and run it with `pixi run python myprogram.py`.
+
+## Troubleshooting
+
+| What you see | Try |
+|---|---|
+| `not found` | Switch the device off and on. Check the card in `settings.py`. Quit other programs using the kit. Update the firmware. |
+| `Could not open the webcam` | Check it is plugged in and no other program is using it. Change `CAMERA` in `settings.py`. |
+| Black camera picture | Change `CAMERA` in `settings.py`, or check for a privacy shutter. |
+| No box around your object | Tune the sliders, or bring the object closer. |
+| `team1pi.local` not found | Wait longer, check the laptop is on the same Wi-Fi, or look for the Pi in your router's device list. Some school networks block this. |
+| `Address already in use` from `ssh -L` | Another program uses 8765. Pick another number and open that one instead. |
+| `OSError: ... Address already in use` from `frog-web` | An earlier `frog-web` is still running. Stop it with Ctrl+C, or restart the Pi. |
+| `channel 3: open failed` | The browser tab is still open after you stopped the program. Close it. |
+
+## Before a competition
+
+These examples are for learning. A match robot has to start and run on its own, without a laptop watching it. Plan how your program starts, how the Pi is powered, and what happens when Bluetooth drops. Check what your league allows for Bluetooth and Wi-Fi.
