@@ -25,6 +25,7 @@ footer p{max-width:46rem;margin:.4rem 0}footer a{margin-right:1.2rem}
 /* home */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;align-items:center}
 .pitch p{font-size:1.2rem;max-width:32rem;color:var(--muted)}
+.pitch .tagline{font:600 1.5rem/1.3 var(--display);color:var(--leaf);margin:0 0 1.2rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem}
 .button{background:var(--belly);color:var(--ink);font-weight:700;text-decoration:none;padding:.75rem 1.4rem;border-radius:.5rem;box-shadow:0 4px 0 #c79c00}
 .button:active{transform:translateY(3px);box-shadow:0 1px 0 #c79c00}
