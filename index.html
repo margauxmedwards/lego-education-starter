@@ -45,12 +45,113 @@ home: true
 
 <section class="path">
   <h2>From box to frog-chasing robot</h2>
+  <p class="lead">Never written Python? Try each step here first. Nothing to install, and you cannot break anything. The Python under each one is what you would write for the real kit.</p>
   <ol>
-    <li><a href="cards.html"><img src="img/card-setup.svg" alt=""><h3>Claim your kit</h3><p>Tap your Connection Card on each device, so you only ever drive your own robot.</p></a></li>
-    <li><a href="quick-start.html"><img class="photo big" src="img/robot-front.jpg" alt="The robot from the front, with its webcam above the two wheels"><h3>Move something</h3><p>Install on a laptop, connect, and turn your first motor.</p></a></li>
-    <li><a href="raspberry-pi.html"><img class="photo" src="img/robot-top.jpg" alt="The robot from above, showing the Raspberry Pi"><h3>Give the robot a brain</h3><p>Set up a Raspberry Pi with no screen or keyboard.</p></a></li>
-    <li><a href="quick-connect.html"><img class="photo" src="img/frog.jpg" alt="The crocheted green frog"><h3>See through its eyes</h3><p>Open the robot's camera in your own browser.</p></a></li>
-    <li><a href="colour-follower.html"><img class="photo" src="img/robot-side.jpg" alt="The robot from the side"><h3>Chase the frog</h3><p>Tune the colour, then let the robot drive to it.</p></a></li>
+    <li>
+      <div class="lesson">
+        <h3><a href="cards.html">Claim your kit</a></h3>
+        <p>Your Connection Card makes sure your program drives your robot and nobody else's.</p>
+        <div class="try" id="claim">
+          <p class="goal"><b>Challenge:</b> pick your card, then tap it on all three devices.</p>
+          <div class="row">
+            <label>Colour <select id="colour"><option>ORANGE</option><option>GREEN</option><option>BLUE</option><option>RED</option><option>YELLOW</option><option>AZURE</option><option>PURPLE</option><option>MAGENTA</option></select></label>
+            <label>Number <input id="number" inputmode="numeric" maxlength="4" value="1234" size="5"></label>
+          </div>
+          <div class="row devices"><button type="button">Motor</button><button type="button">Sensor</button><button type="button">Controller</button></div>
+          <pre><code></code></pre>
+          <p class="learn"><b>Python idea:</b> text in quotes is a <i>string</i>. The card number is a string so that a number like 0042 keeps its zeros.</p>
+          <p class="result" aria-live="polite"></p>
+        </div>
+        <p class="more-link"><a href="cards.html">How to set up your card</a></p>
+      </div>
+      <a class="picture" href="cards.html" tabindex="-1"><img src="img/card-setup.svg" alt=""></a>
+    </li>
+    <li>
+      <div class="lesson">
+        <h3><a href="quick-start.html">Move something</a></h3>
+        <p>One line of Python is enough to turn a motor.</p>
+        <div class="try" id="move">
+          <p class="goal"><b>Challenge:</b> make the wheel turn exactly two whole times. Predict first, then run.</p>
+          <div class="row">
+            <label>Degrees <input type="range" id="degrees" min="90" max="1440" step="90" value="360"></label>
+            <label>Speed <input type="range" id="speed" min="10" max="100" step="10" value="50"></label>
+          </div>
+          <div class="row">
+            <svg class="wheel" viewBox="-30 -30 60 60" role="img" aria-label="A motor wheel"><g id="spin"><circle r="26" fill="none" stroke="#14213d" stroke-width="7"/><path d="M-22 0H22M0-22V22" stroke="#14213d" stroke-width="4"/><circle cy="-18" r="5" fill="#e5484d"/></g></svg>
+            <button type="button" class="run">Run</button>
+            <output id="turned">0°</output>
+          </div>
+          <pre><code></code></pre>
+          <p class="learn"><b>Python idea:</b> you <i>call</i> a function and give it <i>arguments</i> in the brackets. Change the arguments and the robot does something different.</p>
+          <p class="result" aria-live="polite"></p>
+        </div>
+        <p class="more-link"><a href="quick-start.html">Install it on a laptop</a></p>
+      </div>
+      <a class="picture" href="quick-start.html" tabindex="-1"><img class="photo big" src="img/robot-front.jpg" alt="The robot from the front, with its webcam above the two wheels"></a>
+    </li>
+    <li>
+      <div class="lesson">
+        <h3><a href="raspberry-pi.html">Give the robot a brain</a></h3>
+        <p>A program is a list of instructions. A Raspberry Pi can carry yours around on the robot.</p>
+        <div class="try" id="square">
+          <p class="goal"><b>Challenge:</b> drive a square and finish where you started.</p>
+          <div class="row">
+            <button type="button" data-add="F">Forward</button><button type="button" data-add="L">Turn left</button><button type="button" data-add="R">Turn right</button>
+            <button type="button" data-add="undo">Undo</button><button type="button" data-add="clear">Clear</button><button type="button" class="run">Run</button>
+          </div>
+          <svg class="grid" viewBox="0 0 100 100" role="img" aria-label="The robot's path"><polyline points="50,50"/><g class="me"><rect x="-5" y="-4" width="10" height="8" rx="1.5"/><path d="M5 0L2-2.5V2.5Z"/></g></svg>
+          <pre><code></code></pre>
+          <p class="learn"><b>Python idea:</b> lines run from top to bottom. When the same lines repeat, a <i>for loop</i> says it once. Finish your square and watch your code shrink.</p>
+          <p class="result" aria-live="polite"></p>
+        </div>
+        <p class="more-link"><a href="raspberry-pi.html">Set up a Raspberry Pi</a></p>
+      </div>
+      <a class="picture" href="raspberry-pi.html" tabindex="-1"><img class="photo" src="img/robot-top.jpg" alt="The robot from above, showing the Raspberry Pi"></a>
+    </li>
+    <li>
+      <div class="lesson">
+        <h3><a href="quick-connect.html">See through its eyes</a></h3>
+        <p>To the robot, the frog is a patch of numbers in the right colour range.</p>
+        <div class="try" id="vision">
+          <p class="goal"><b>Challenge:</b> move the sliders until the red box fits the whole frog and nothing else.</p>
+          <div class="row pictures"><canvas width="180" height="240" aria-label="The frog photo with a box around what was found"></canvas><canvas width="180" height="240" aria-label="Matching pixels in white"></canvas></div>
+          <div class="row">
+            <label>Hue from <input type="range" id="h1" min="0" max="179" value="100"></label>
+            <label>Hue to <input type="range" id="h2" min="0" max="179" value="130"></label>
+            <label>Saturation at least <input type="range" id="s1" min="0" max="255" value="80"></label>
+            <label>Brightness at least <input type="range" id="v1" min="0" max="255" value="50"></label>
+          </div>
+          <pre><code></code></pre>
+          <p class="learn"><b>Python idea:</b> a picture is a grid of numbers. The program keeps each pixel whose numbers fall between your minimum and maximum.</p>
+          <p class="result" aria-live="polite"></p>
+        </div>
+        <p class="more-link"><a href="quick-connect.html">Open your robot's camera</a></p>
+      </div>
+      <a class="picture" href="quick-connect.html" tabindex="-1"><img class="photo" src="img/frog.jpg" alt="The crocheted green frog"></a>
+    </li>
+    <li>
+      <div class="lesson">
+        <h3><a href="colour-follower.html">Chase the frog</a></h3>
+        <p>Now join seeing and moving: where the frog is decides what the wheels do.</p>
+        <div class="try" id="chase">
+          <p class="goal"><b>Challenge:</b> choose the wheel speeds so the robot reaches the frog on either side.</p>
+          <div class="code">
+            <div>if frog_x &lt; -0.15:   <span># frog on the left</span></div>
+            <div>    robot.movement_move_tank(<select id="left0" aria-label="left wheel speed when left"><option>0</option><option>10</option><option selected>25</option><option>40</option></select>, <select id="left1" aria-label="right wheel speed when left"><option>0</option><option>10</option><option selected>25</option><option>40</option></select>)</div>
+            <div>elif frog_x &gt; 0.15:  <span># frog on the right</span></div>
+            <div>    robot.movement_move_tank(<select id="right0" aria-label="left wheel speed when right"><option>0</option><option>10</option><option selected>25</option><option>40</option></select>, <select id="right1" aria-label="right wheel speed when right"><option>0</option><option>10</option><option selected>25</option><option>40</option></select>)</div>
+            <div>else:                <span># frog ahead</span></div>
+            <div>    robot.movement_move_tank(<select id="ahead0" aria-label="left wheel speed when ahead"><option selected>0</option><option>10</option><option>25</option><option>40</option></select>, <select id="ahead1" aria-label="right wheel speed when ahead"><option selected>0</option><option>10</option><option>25</option><option>40</option></select>)</div>
+          </div>
+          <svg class="arena" viewBox="0 0 100 70" role="img" aria-label="Your robot trying to reach the frog"><polyline points=""/><image href="img/frog-cut.webp" width="9" height="9.9"/><g class="me"><rect x="-6" y="-4.5" width="10" height="9" rx="1.5"/><path d="M6 0L3-3V3Z"/></g></svg>
+          <div class="row"><button type="button" class="run" data-side="left">Test frog on the left</button><button type="button" class="run" data-side="right">Test frog on the right</button></div>
+          <p class="learn"><b>Python idea:</b> <i>if</i>, <i>elif</i> and <i>else</i> let a program choose. Only one of the three branches runs each time, over and over.</p>
+          <p class="result" aria-live="polite"></p>
+        </div>
+        <p class="more-link"><a href="colour-follower.html">Run the real thing</a></p>
+      </div>
+      <a class="picture" href="colour-follower.html" tabindex="-1"><img class="photo" src="img/robot-side.jpg" alt="The robot from the side"></a>
+    </li>
   </ol>
 </section>
 
@@ -62,3 +163,4 @@ home: true
     <a href="troubleshooting.html"><h3>Stuck?</h3><p>The common problems and what to try.</p></a>
   </div>
 </section>
+<script src="assets/steps.js?v={{ site.time | date: '%s' }}" defer></script>
