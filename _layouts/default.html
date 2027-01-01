@@ -13,7 +13,7 @@
 </head>
 <body class="{% if page.home %}home{% else %}doc{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  {% assign pages = "cards:Cards,quick-start:Laptop,raspberry-pi:Raspberry Pi,quick-connect:Quick connect,colour-follower:Colour follower,python:Python,dashboard:Dashboard,mentors:Mentors,troubleshooting:Troubleshooting" | split: "," %}
+  {% assign pages = "first-time:New to this?,cards:Cards,quick-start:Laptop,raspberry-pi:Raspberry Pi,quick-connect:Quick connect,colour-follower:Colour follower,python:Python,dashboard:Dashboard,mentors:Mentors,troubleshooting:Troubleshooting" | split: "," %}
   {% assign here = page.name | split: "." | first %}
   <header class="top">
     <a class="brand" href="./"><img src="img/frog-cut.webp" alt="" width="29" height="32">{{ site.title }}</a>

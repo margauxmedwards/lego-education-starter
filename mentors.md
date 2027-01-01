@@ -4,24 +4,32 @@
 
 - A kit with any of: Single Motor, Double Motor, Color Sensor, Controller.
 - The kit's Connection Card, with your devices [set up on it](cards.md).
-- A computer with Bluetooth. Chromebooks will not work, because their Linux environment cannot reach Bluetooth.
-- [pixi](https://pixi.sh) and git.
-- For the robot stage: a Raspberry Pi 4, a 16 GB or larger SD card and a USB webcam.
+- A Windows or Linux laptop with [git and pixi](quick-start.md#install-the-tools). The Pi's Bluetooth does the work, not the laptop's.
+- A Raspberry Pi 4, a 16 GB or larger SD card and a USB webcam.
+
+**Only used the Python `>>>` window before?** [New to this?](first-time.md) explains the rest in plain words, and has a list to send to your school's IT team.
 
 ### Things to sort out early
 
 - **Give each team its own Connection Card.** A program that connects to "the first motor it finds" can take over another team's robot. Every script here that connects to the kit uses the cards saved by `pixi run setup`.
 - **Update the hardware** before the first session by connecting each device once at [code.legoeducation.com](https://code.legoeducation.com).
-- **One computer at a time.** Quit the program on the laptop before running it on the Pi.
+- **One program at a time.** Stop one with Ctrl+C before starting the next.
 - **Motors start without warning.** Have students hold the robot off the table, or give it clear space, the first time they run anything.
 - **Passwords stay out of the code.** Never commit Wi-Fi or Pi passwords to git.
 
 ### What has been tried
 
-This guide came from one day's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
+This guide came from work with one kit and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13).
+
+| Laptop | What has been tried |
+|---|---|
+| Windows 11 | `setup-pi`, and running the programs on the Pi from PowerShell |
+| Ubuntu Linux | Logging in to the Pi by hand with `ssh`. `setup-pi` has not been tried. |
+| macOS | Nothing yet, although `pixi.toml` includes it |
+
+Before you rely on it:
 
 - Connection Card filtering has been tested on the Raspberry Pi: the saved cards connect, and wrong cards are rejected.
-- Windows and macOS are included in `pixi.toml` but have not been tried.
 - On the Pi, the camera page and colour sliders have been used, and the dashboard has shown all four devices.
 - Steering towards an object has been checked in code. Try it with the wheels off the ground first.
 - Running on battery, with several kits nearby, or for the length of a match has not been tried.

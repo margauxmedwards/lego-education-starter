@@ -24,11 +24,13 @@ Download Imager from the Raspberry Pi website, because older versions from a pac
 
 ## 2. Log in
 
-Put the card in the Pi, power it on and wait a few minutes for the first start. Then:
+Put the card in the Pi, power it on and wait a few minutes for the first start. Then, in PowerShell on Windows or a terminal on Linux:
 
 ```bash
 ssh yourname@team1pi.local
 ```
+
+Always include `yourname@`. Without it, your laptop sends its own username, which is probably not the one on the Pi.
 
 Type `yes` if it asks whether to trust the Pi, then your Pi's password. Nothing shows while you type it.
 
@@ -36,7 +38,14 @@ Once this works, [install the project on your laptop](quick-start.md) and run `p
 
 ### The Pi refuses your password
 
-`Permission denied (publickey)` means the Pi was set up to accept only SSH keys. Add your laptop's public key from a computer that can already log in, or write the card again and choose password login.
+`Permission denied (publickey)` means the Pi was set up to accept only SSH keys. Your password is not wrong: the Pi never asks for it. To turn passwords on, log in once with a screen and keyboard plugged into the Pi, or from a computer that already has a key, and run this on the Pi:
+
+```bash
+echo 'PasswordAuthentication yes' | sudo tee /etc/ssh/sshd_config.d/00-password.conf
+sudo systemctl restart ssh
+```
+
+Then run `pixi run setup-pi` on your laptop again. If you cannot log in either way, write the card again and choose password login.
 
 ### If you cannot find it
 
@@ -63,6 +72,8 @@ pixi run connect
 Our Pi started with Bluetooth blocked, which the `rfkill` line fixes. Enter your [Connection Card](cards.md) when `setup` asks.
 
 ## 4. Get updates later
+
+The laptop and the Pi each have their own copy of the project, and programs run from the Pi's copy. So after an update, or after you change a program on your laptop and push it to GitHub, do this **on the Pi**, and on the laptop too:
 
 ```bash
 cd lego-education-starter

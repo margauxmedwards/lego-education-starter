@@ -221,14 +221,16 @@ the same loop.
 | Symptom | Try |
 |---|---|
 | Not found | Switch the device off and on, press its pairing button, check the card colour on its light, run `pixi run setup` |
+| `Permission denied (publickey)` | The Pi accepts only SSH keys. Turn on `PasswordAuthentication` there, or add a key |
+| A code change does nothing | Tasks run the Pi's copy: push, then `git pull` on the Pi |
 | Reading missing or `nan` | Wait a moment after connecting |
 | Webcam will not open | Close other programs, change `CAMERA` |
 | `Address already in use` | An earlier web program is still running |
 
 ## What has been tried
 
-One kit, on an Ubuntu laptop and a Raspberry Pi 4. Card filtering, the dashboard
-and the camera page have been used. Windows, macOS, battery running, several kits
+One kit and a Raspberry Pi 4, started from Windows 11 and Ubuntu laptops. Card
+filtering, the dashboard and the camera page have been used. macOS, battery running, several kits
 in one room and match-length runs have not been tried. Some calls listed above
 come from the library's signatures and have not been run on hardware, so try a
 new call on its own first.
