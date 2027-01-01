@@ -26,7 +26,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 
 This guide came from one afternoon's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
 
-- Connecting with saved Connection Cards has been tested on the Raspberry Pi.
+- Connection Card filtering has been tested on the Raspberry Pi: the saved cards connect, and wrong cards are rejected.
 - Windows and macOS are included in `pixi.toml` but have not been tried.
 - On the Pi, the browser view was tried with the camera only, without motors.
 - Running on battery, with several kits nearby, or for the length of a match has not been tried.
