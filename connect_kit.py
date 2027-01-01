@@ -14,7 +14,8 @@ DEVICES = (
 def check(name, device_class):
     """Wait for the user, then try to connect. Returns a word for the summary."""
     while True:
-        answer = input(f"\n{name}: switch it on, then press Enter (s = skip, q = quit): ").strip().lower()
+        answer = input(f"\n{name}: switch it on and press its pairing button.\n"
+                       "Then press Enter here (s = skip, q = quit): ").strip().lower()
         if answer == "q":
             raise KeyboardInterrupt
         if answer == "s":
@@ -26,7 +27,7 @@ def check(name, device_class):
         if device.connected:
             device.disconnect()
             return "connected"
-        print("Not found. Press Enter to try again, or s to skip.")
+        print("Not found. Press its pairing button again, then Enter to retry, or s to skip.")
 
 
 def main():

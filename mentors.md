@@ -36,7 +36,7 @@ A suggested order, not yet tried with a class. Do the Pi setup yourself beforeha
 | 2. Move | Run `spin`, then change the number of degrees | They can predict what the motor will do |
 | 3. Sense | Watch the [dashboard](dashboard.md), then print a value in a loop | They can say what the numbers mean |
 | 4. Combine | Use a reading to control a motor | The robot reacts without anyone typing |
-| 5. See | Tune `follow`, then try `follow-drive` | They can explain why the HSV range matters |
+| 5. See | Tune with `camera-setup`, then try `follow-drive` | They can explain why the HSV range matters |
 
 ## Before a competition
 

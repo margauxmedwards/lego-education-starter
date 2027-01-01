@@ -191,7 +191,8 @@ assert steer((0, 0, 40, 40), 640)[0] < steer((0, 0, 40, 40), 640)[1]
 
 `follow.py` finds the biggest patch in an HSV range with OpenCV and serves the
 picture as a web page, so a Pi needs no screen. Change the camera number in
-`settings.py`. Tune the colour again when the lighting changes.
+`settings.py`. Started on a laptop, every pixi task runs on the Pi over SSH
+(`on_pi.py`), so it always uses the Pi's webcam and Bluetooth. Tune the colour again when the lighting changes.
 
 To view a Pi's page from your laptop:
 
@@ -219,7 +220,7 @@ the same loop.
 
 | Symptom | Try |
 |---|---|
-| Not found | Switch the device off and on, check the card colour on its light, run `pixi run setup` |
+| Not found | Switch the device off and on, press its pairing button, check the card colour on its light, run `pixi run setup` |
 | Reading missing or `nan` | Wait a moment after connecting |
 | Webcam will not open | Close other programs, change `CAMERA` |
 | `Address already in use` | An earlier web program is still running |

@@ -38,13 +38,19 @@ Things to change at the top of `follow.py`:
 
 ## Tuning the colour
 
-Run `pixi run follow` and open <http://localhost:8000> (from a Pi, see [Quick connect](quick-connect.md)). The page shows the camera, a black-and-white view of what matches, and sliders for the minimum and maximum of hue, saturation and value (HSV).
+Run `pixi run camera-setup` and open <http://localhost:8000>. It always uses the webcam on the Pi, even when you start it on your laptop (see [Quick connect](quick-connect.md)). The page shows the camera on the left and what matches, in white, on the right. Below are three bars, each with a min and a max handle:
 
-1. Start wide: H 25 to 95, S 30 to 255, V 30 to 255. Your object should turn white.
-2. Raise S min until most of the background turns black.
-3. Raise V min to remove dark patches.
-4. Narrow H until mainly your object is left. Green is roughly 35 to 85.
+| Bar | What it means |
+|---|---|
+| Hue (H) | Which colour. Green is roughly 35 to 85. |
+| Saturation (S) | Pale to strong |
+| Value (V) | Dark to bright |
+
+1. Click your object in the camera picture. This sets all three bars to suit it.
+2. If parts of your object are black, move the handles further apart.
+3. If the background is white too, raise S min, then V min, then bring the two H handles closer together.
+4. Stop when mainly your object is white. **Reset to green** starts again.
 
 > With `follow-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `follow.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
-Each change is saved as you make it. The range goes into `colour.json` on that computer, and the other `follow` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see [Quick connect](quick-connect.md)). Lighting changes the result, so tune again at a new venue.
+Each change is saved as you make it. The range goes into `colour.json` on the Pi, and `follow-drive` uses it. Lighting changes the result, so tune again at a new venue.

@@ -4,12 +4,25 @@ The Pi has no screen, so the program shows its camera as a web page. SSH carries
 
 ![Your browser connects to port 8765 on the laptop. SSH carries it, encrypted, to port 8000 on the Pi, where follow.py is listening.](img/tunnel.svg)
 
+## One command
+
+In the project folder on your laptop:
+
+```bash
+pixi run setup-pi        # once
+pixi run camera-setup
+```
+
+`setup-pi` saves your Pi login in `pi.json`. `camera-setup` then starts the program on the Pi, using the Pi's webcam. Open <http://localhost:8000>. Every other `pixi run` command in this project works the same way. To use a different Pi, run `setup-pi` again.
+
+The Pi needs the project [installed](raspberry-pi.md) first. The rest of this page shows how to do the same thing yourself.
+
 ## By hand
 
 ```bash
 ssh -L 8765:localhost:8000 yourname@team1pi.local
 cd lego-education-starter
-pixi run follow
+pixi run camera-setup
 ```
 
 Open <http://localhost:8765>. Press Ctrl+C to stop.
@@ -30,22 +43,22 @@ Host team1pi
 Now `ssh team1pi` logs in and opens the tunnel. To log in and start the program in one command:
 
 ```bash
-ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run follow'
+ssh -t team1pi 'cd lego-education-starter && ~/.pixi/bin/pixi run camera-setup'
 ```
 
-Replace `follow` with `follow-drive` to drive. `-t` makes Ctrl+C reach the program. Only one login at a time can use port 8765.
+Replace `camera-setup` with `follow-drive` to drive. `-t` makes Ctrl+C reach the program. Only one login at a time can use port 8765.
 
 <details markdown="1">
 <summary>How the web page is built</summary>
 
 
-`follow.py` runs a small web server using only Python's standard library. It answers three requests:
+`follow.py` runs a small web server using only Python's standard library. It answers these requests:
 
 | Request | What it returns |
 |---|---|
-| `GET /` | the page with the sliders |
+| `GET /` | the page with the colour settings |
 | `GET /stream` | the camera picture, sent as one JPEG after another |
-| `POST /set` | nothing; it changes one slider's value |
+| `POST /range`, `/pick` or `/reset` | the new colour range, after a handle moves, a click on the picture, or Reset |
 
 It listens on `127.0.0.1`, which means only the Pi itself can reach it. Others on the Wi-Fi cannot open it; you get in through your SSH login.
 
