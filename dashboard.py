@@ -20,7 +20,7 @@ DEVICES = (
     ("Controller", le.Controller),
 )
 COLOUR_NAMES = {
-    value: name.removeprefix("LEGO_COLOR_").lower()
+    value: name.removeprefix("LEGO_COLOR_").lower().replace("nocolor", "none")
     for name, value in vars(le).items()
     if name.startswith("LEGO_COLOR_") and isinstance(value, int)
 }

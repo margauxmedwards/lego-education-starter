@@ -26,7 +26,7 @@ The photos do not show a power supply. To drive untethered, the Pi needs one on 
 
 ![follow.py takes a picture, keeps the pixels in the HSV range, boxes the biggest patch, chooses wheel speeds and sends them to the motors, then repeats.](img/follow-loop.svg)
 
-![The robot turns towards the frog while driving, and stops when the object is close or out of sight.](img/steering.svg)
+![The robot turns towards the object while driving, and stops when the object is close or out of sight.](img/steering.svg)
 
 Things to change at the top of `follow.py`:
 

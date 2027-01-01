@@ -20,11 +20,12 @@
 
 ### What has been tried
 
-This guide came from one afternoon's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
+This guide came from one day's work with one kit, on an Ubuntu laptop and a Raspberry Pi 4 running 64-bit Raspberry Pi OS (Debian 13). Before you rely on it:
 
 - Connection Card filtering has been tested on the Raspberry Pi: the saved cards connect, and wrong cards are rejected.
 - Windows and macOS are included in `pixi.toml` but have not been tried.
-- On the Pi, the browser view was tried with the camera only, without motors.
+- On the Pi, the camera page and colour sliders have been used, and the dashboard has shown all four devices.
+- Steering towards an object has been checked in code. Try it with the wheels off the ground first.
 - Running on battery, with several kits nearby, or for the length of a match has not been tried.
 
 ### A first session
@@ -35,7 +36,7 @@ A suggested order, not yet tried with a class. Do the Pi setup yourself beforeha
 |---|---|---|
 | 1. Connect | Run `setup` and `connect` | Their own devices say `connected` |
 | 2. Move | Run `spin`, then change the number of degrees | They can predict what the motor will do |
-| 3. Sense | Print a sensor or lever value in a loop | They can say what the numbers mean |
+| 3. Sense | Watch the [dashboard](dashboard.md), then print a value in a loop | They can say what the numbers mean |
 | 4. Combine | Use a reading to control a motor | The robot reacts without anyone typing |
 | 5. See | Tune `follow`, then try `follow-drive` | They can explain why the HSV range matters |
 

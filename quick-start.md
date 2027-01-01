@@ -37,7 +37,7 @@ A pixi **task** is a short name for a command. They are listed under `[tasks]` i
 
 ```toml
 setup = "python setup_kit.py"
-connect = "python test_kit.py"
+connect = "python connect_kit.py"
 ```
 
 So `pixi run setup` runs `setup_kit.py` with the project's own Python and libraries, installing them first if needed. Setting up a kit takes two steps, with a break to switch the devices on.
@@ -52,7 +52,7 @@ So `pixi run setup` runs `setup_kit.py` with the project's own Python and librar
 
 It does not use Bluetooth, so the devices can be off. The number above is an example.
 
-**Step 2, `pixi run connect`** (`test_kit.py`) goes through the four device types one at a time. Switch a device on and press Enter to connect to it, type `s` to skip one you do not have, or `q` to stop. If it is not found, press Enter to try again. It ends with a summary.
+**Step 2, `pixi run connect`** (`connect_kit.py`) goes through the four device types one at a time. Switch a device on and press Enter to connect to it, type `s` to skip one you do not have, or `q` to stop. If it is not found, press Enter to try again. It ends with a summary.
 
 Both this step and the examples that use the kit connect through `kit.connect` in `kit.py`. Each card that does not match costs up to 10 seconds, so a card that works is moved to the front of `cards.json` and tried first next time.
 
@@ -71,6 +71,7 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
 | `pixi run follow` | Finds a green object with the webcam | Webcam |
 | `pixi run follow-drive` | Also drives to it and stops when close | Webcam, Double Motor |
+| `pixi run dashboard` | Shows [live readings](dashboard.md) in a web page | Any device |
 
 LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation) lists everything each device can do.
 

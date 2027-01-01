@@ -10,5 +10,6 @@
 | No box around your object | Tune the sliders, or bring the object closer. |
 | `team1pi.local` not found | Wait longer, check the laptop is on the same Wi-Fi, or look for the Pi in your router's device list. Some school networks block this. |
 | `Address already in use` from `ssh -L` | Another program uses 8765. Pick another number and open that one instead. |
-| `OSError: ... Address already in use` from `follow` | An earlier `follow` is still running. Stop it with Ctrl+C, or restart the Pi. |
+| `OSError: ... Address already in use` from `follow` or `dashboard` | An earlier one is still running. Stop it with Ctrl+C, or restart the Pi. |
+| `WARN the lock file is up-to-date but uses an older format` | Harmless. Carry on. |
 | `channel 3: open failed` | The browser tab is still open after you stopped the program. Close it. |

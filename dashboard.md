@@ -25,6 +25,6 @@ Open <http://localhost:8765>. If you run it on the laptop itself, open <http://l
 
 Switch devices on at any time; the page finds them by itself, which can take up to a minute. Nothing moves. Turn a motor by hand or move a lever to see the numbers change. Press Ctrl+C to quit.
 
-The yaw, pitch and roll numbers are shown as the motor reports them. They appear to be tenths of a degree, but LEGO's documentation does not say. The Color Sensor shows `nocolor` and zeros when it sees no colour.
+The yaw, pitch and roll numbers are shown as the motor reports them. They appear to be tenths of a degree, but LEGO's documentation does not say. The Color Sensor shows `none` and zeros when it sees no colour.
 
 The dashboard and `follow` use the same port and devices, so run one at a time.
