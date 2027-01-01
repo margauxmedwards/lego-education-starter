@@ -53,16 +53,21 @@ We used it for three reasons:
    ```bash
    pixi run setup
    ```
-   The first run downloads everything, so it needs internet and takes a while. It asks for the colour and number of your Connection Cards (up to two), then checks what connects. Type the colour as one letter: `g` green, `b` blue, `r` red, `o` orange, `y` yellow, `a` azure, `p` purple or `m` magenta. Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
+   The first run downloads everything, so it needs internet and takes a while. It asks for the colour and number of your Connection Cards (up to two), and saves them. Type the colour as one letter: `g` green, `b` blue, `r` red, `o` orange, `y` yellow, `a` azure, `p` purple or `m` magenta.
+4. Switch your devices on, then check the connection:
+   ```bash
+   pixi run connect
+   ```
+   Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
 
-Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, or `pixi run test-kit` to repeat the check.
+Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, and `pixi run connect` to repeat the check.
 
 ## The examples
 
 | Command | What it does | Needs |
 |---|---|---|
-| `pixi run setup` | Saves your cards and checks the connection | Any device |
-| `pixi run test-kit` | Checks the connection | Any device |
+| `pixi run setup` | Saves your cards | Connection Card |
+| `pixi run connect` | Checks the connection | Any device |
 | `pixi run spin` | Turns the motor once | Single Motor |
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
 | `pixi run frog` | Finds a green object with the webcam | Webcam |
@@ -115,6 +120,7 @@ git clone https://github.com/margauxmedwards/lego-education-starter.git
 cd lego-education-starter
 /usr/sbin/rfkill unblock bluetooth
 pixi run setup
+pixi run connect
 ```
 
 Our Pi started with Bluetooth blocked, which the `rfkill` line fixes.

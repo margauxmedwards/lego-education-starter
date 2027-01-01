@@ -1,4 +1,4 @@
-"""Ask for this kit's Connection Cards, save them, and check what connects."""
+"""Step 1: ask for this kit's Connection Cards and save them. Step 2 is `pixi run connect`."""
 import legoeducation as le
 
 import kit
@@ -36,8 +36,8 @@ def main():
     except (KeyboardInterrupt, EOFError):
         raise SystemExit("\nSetup cancelled. Nothing was changed.")
     kit.save_cards(cards)
-    print(f"\nSaved to {kit.CARDS_FILE.name}. Switch your devices on. Checking, nothing will move...\n")
-    import test_kit  # noqa: F401  (runs the check)
+    print(f"\nSaved to {kit.CARDS_FILE.name}.")
+    print("Next: switch your devices on, then run:  pixi run connect")
 
 
 if __name__ == "__main__":

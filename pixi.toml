@@ -13,7 +13,7 @@ opencv-python = ">=4.10"
 
 [tasks]
 setup = "python setup_kit.py"
-test-kit = "python test_kit.py"
+connect = "python test_kit.py"
 spin = "python spin.py"
 drive = "python drive.py"
 frog = "python frog.py"
