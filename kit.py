@@ -1,5 +1,6 @@
 """Connect only to the hardware on your team's Connection Cards."""
 import json
+import logging
 from pathlib import Path
 
 import legoeducation as le
@@ -22,6 +23,8 @@ def connect(device_class, cards=None):
     """Try each of your cards in turn. Check `.connected` on the result."""
     for card in cards or load_cards():
         device = device_class()
+        # The library warns on every card that does not match, using colour numbers.
+        device.logger.setLevel(logging.ERROR)
         colour = getattr(le, f"LEGO_COLOR_{card['colour']}")
         device.connect(card_color=colour, card_serial=card["number"])
         if device.connected:
