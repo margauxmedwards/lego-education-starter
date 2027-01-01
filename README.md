@@ -94,6 +94,7 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 | Command | What it does | Needs |
 |---|---|---|
 | `pixi run setup` | Saves your cards | Connection Card |
+| `pixi run cards` | Shows the saved cards | Nothing |
 | `pixi run connect` | Checks the connection | Any device |
 | `pixi run spin` | Turns the motor once | Single Motor |
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
