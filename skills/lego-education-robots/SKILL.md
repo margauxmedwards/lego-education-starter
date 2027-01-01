@@ -28,11 +28,12 @@ git clone https://github.com/margauxmedwards/lego-education-starter.git
 cd lego-education-starter
 pixi run setup      # save your Connection Card colour and number
 pixi run connect    # check each device
+cd robot             # keep your programs here, next to kit.py
 pixi run python my_program.py
 ```
 
 In your own project, use Python 3.14 and `legoeducation>=1.2.0,<2` from PyPI, and
-copy `kit.py` for card handling. Add other packages with `pixi add --pypi NAME`.
+copy `robot/kit.py` for card handling (it saves cards one folder up). Add other packages with `pixi add --pypi NAME`.
 
 On a Raspberry Pi use 64-bit Raspberry Pi OS. If Bluetooth is blocked, run
 `/usr/sbin/rfkill unblock bluetooth`.

@@ -36,7 +36,7 @@ STOP_WIDTH = 0.4     # stop when the blob fills this much of the picture width
 
 
 START = [*LOWER.tolist(), *UPPER.tolist()]  # what the Reset button goes back to
-SAVED = Path(__file__).with_name("colour.json")
+SAVED = Path(__file__).parent.parent / "colour.json"
 if SAVED.exists():
     LOWER, UPPER = (np.array(v) for v in json.loads(SAVED.read_text()))
 

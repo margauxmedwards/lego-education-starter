@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PI_FILE = Path(__file__).with_name("pi.json")  # this computer only, not in git
+PI_FILE = Path(__file__).parent.parent / "pi.json"  # this computer only, not in git
 WEB_PAGES = ("follow.py", "dashboard.py")  # these show a page on port 8000
 
 
@@ -101,7 +101,7 @@ def ssh_command(address, script, args=()):
     command = ["ssh", "-t", "-o", "ConnectTimeout=10"]
     if script in WEB_PAGES:
         command += ["-o", "ExitOnForwardFailure=yes", "-L", "8000:localhost:8000"]
-    program = " ".join(["python", script, *args])
+    program = " ".join(["python", f"robot/{script}", *args])
     return command + [address, f"cd lego-education-starter && ~/.pixi/bin/pixi run {program}"]
 
 

@@ -64,7 +64,7 @@ ssh yourname@team1pi.local
 The start of the line changes, because you are now on the Pi. Then:
 
 ```bash
-cd lego-education-starter
+cd lego-education-starter/robot
 pixi run python
 ```
 

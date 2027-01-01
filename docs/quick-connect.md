@@ -92,6 +92,6 @@ print("Open http://localhost:8000  (Ctrl+C to quit)")
 ThreadingHTTPServer(("127.0.0.1", 8000), Page).serve_forever()
 ```
 
-Save it as `my_page.py` in the project folder on the Pi, run `pixi run python my_page.py`, and open <http://localhost:8765> through the same tunnel.
+Save it as `my_page.py` in the `robot` folder on the Pi, run `pixi run python my_page.py` from that folder, and open <http://localhost:8765> through the same tunnel.
 
 </details>

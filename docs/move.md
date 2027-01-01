@@ -13,7 +13,7 @@ You need a **Single Motor**, and [step 3](cards.md) done.
 
 ## What the program says
 
-This is all of `spin.py`:
+The programs are in the `robot` folder. This is all of `spin.py`:
 
 ```python
 import legoeducation as le
@@ -42,7 +42,7 @@ Make your own copy, on the Pi:
 
 ```bash
 ssh yourname@team1pi.local
-cd lego-education-starter
+cd lego-education-starter/robot
 cp spin.py my_spin.py
 nano my_spin.py
 ```

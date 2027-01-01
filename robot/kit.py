@@ -5,7 +5,7 @@ from pathlib import Path
 
 import legoeducation as le
 
-CARDS_FILE = Path(__file__).with_name("cards.json")  # written by `pixi run setup`
+CARDS_FILE = Path(__file__).parent.parent / "cards.json"  # written by `pixi run setup`
 COLOURS = ("GREEN", "BLUE", "RED", "ORANGE", "YELLOW", "AZURE", "PURPLE", "MAGENTA")
 
 
