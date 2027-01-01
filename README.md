@@ -22,6 +22,8 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 | [Dashboard](dashboard.md) | See live readings from every device |
 | [Troubleshooting](troubleshooting.md) | Fix common problems |
 
+For teaching RoboCupJunior more broadly, with any kit, see the [RCJ Teacher Hub](https://rcj.edwardsm.me/).
+
 ## Licence
 
 The guide and scripts in this repository are under the [MIT licence](LICENSE). The `legoeducation` library they install is LEGO's and has [its own licence](https://github.com/LEGO/LEGOEducation/blob/HEAD/LICENSE).
