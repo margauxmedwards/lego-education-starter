@@ -1,7 +1,7 @@
 """Find a green blob with the webcam.
 
 pixi run frog          camera only
-pixi run frog-drive    Double Motor also turns toward the blob
+pixi run frog-drive    Double Motor also drives to the blob and stops close to it
 Drag the sliders to set the HSV min and max. Press q in the video window to quit.
 
 Add --web to skip the windows and watch at http://localhost:8000 (Ctrl+C to quit).
@@ -23,8 +23,10 @@ import settings
 LOWER = np.array([35, 80, 50])
 UPPER = np.array([85, 255, 255])
 MIN_AREA = 500       # ignore blobs smaller than this many pixels
-MAX_SPEED = 30       # motor speed percent when the blob is at the edge
-DEAD_ZONE = 0.15     # don't move when the blob is this close to the centre
+FORWARD_SPEED = 25   # motor speed percent towards the blob; make it negative if the robot backs away
+TURN_SPEED = 20      # extra turning speed when the blob is at the edge; negative if it turns away
+DEAD_ZONE = 0.15     # don't steer when the blob is this close to the centre
+STOP_WIDTH = 0.4     # stop when the blob fills this much of the picture width
 
 
 SAVED = Path(__file__).with_name("frog_colour.json")
@@ -68,6 +70,19 @@ def find_blob(frame):
     if cv2.contourArea(largest) < MIN_AREA:
         return None
     return cv2.boundingRect(largest)
+
+
+def steer(box, frame_width):
+    """Return (left, right) motor speeds to drive towards the blob."""
+    if box is None:
+        return 0, 0
+    x, _, w, _ = box
+    if w >= STOP_WIDTH * frame_width:
+        return 0, 0  # close enough
+    half = frame_width / 2
+    error = (x + w / 2 - half) / half  # -1 (left edge) to 1 (right edge)
+    turn = int(error * TURN_SPEED) if abs(error) > DEAD_ZONE else 0
+    return FORWARD_SPEED + turn, FORWARD_SPEED - turn
 
 
 latest_jpeg = None
@@ -138,19 +153,15 @@ def main(drive, web):
             if not web:
                 read_sliders()
                 cv2.imshow("what counts as frog", green_mask(frame))
-            speed = 0
             box = find_blob(frame)
             if box:
                 x, y, w, h = box
                 cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 0, 255), 2)
                 cv2.putText(frame, "frog", (x, y - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-                half = frame.shape[1] / 2
-                error = (x + w / 2 - half) / half  # -1 (left edge) to 1 (right edge)
-                if abs(error) > DEAD_ZONE:
-                    speed = int(error * MAX_SPEED)
+            left, right = steer(box, frame.shape[1])
             if motors:
-                if speed:
-                    motors.movement_move_tank(speed_left=speed, speed_right=-speed)
+                if left or right:
+                    motors.movement_move_tank(speed_left=left, speed_right=right)
                 else:
                     motors.movement_stop()
             for row, (label, values) in enumerate((("min", LOWER), ("max", UPPER))):

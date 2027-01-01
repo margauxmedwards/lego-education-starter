@@ -99,7 +99,7 @@ Both this step and the examples that use the kit connect through `kit.connect` i
 | `pixi run spin` | Turns the motor once | Single Motor |
 | `pixi run drive` | Drives with the two levers, Ctrl+C to stop | Double Motor, Controller |
 | `pixi run frog` | Finds a green object with the webcam | Webcam |
-| `pixi run frog-drive` | Also turns towards it | Webcam, Double Motor |
+| `pixi run frog-drive` | Also drives to it and stops when close | Webcam, Double Motor |
 | `pixi run frog-web` | Camera view in a web browser | Webcam |
 | `pixi run frog-web-drive` | Browser view with motors | Webcam, Double Motor |
 
@@ -113,6 +113,8 @@ LEGO's [Python API documentation](https://github.com/LEGO/LEGOEducation) lists e
 2. Raise S min until most of the background turns black.
 3. Raise V min to remove dark patches.
 4. Narrow H until mainly your object is left. Green is roughly 35 to 85.
+
+With `frog-drive` or `frog-web-drive` the robot drives towards the object and stops when it fills 40% of the picture width, or when it loses sight of it. Mount the webcam facing forwards. The speeds and stopping distance are at the top of `frog.py`. It will drive at anything in your colour range, so tune first and give it clear floor space.
 
 Press `q` to save. The range goes into `frog_colour.json` on that computer, and the other `frog` commands there use it. It is not copied to your Pi by git, so tune on the Pi (see below). Lighting changes the result, so tune again at a new venue.
 
