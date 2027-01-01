@@ -58,7 +58,7 @@ We used it for three reasons:
    ```bash
    pixi run connect
    ```
-   Nothing moves. Each device you have should say `connected`, and any you do not have will say `not found`.
+   Nothing moves. It asks about one device at a time: press Enter to connect, or `s` to skip.
 
 Your cards are saved in `cards.json` on that computer only. Run `pixi run setup` again to change them, and `pixi run connect` to repeat the check.
 
@@ -83,9 +83,9 @@ So `pixi run setup` runs `setup_kit.py` with the project's own Python and librar
 
 It does not use Bluetooth, so the devices can be off. The number above is an example.
 
-**Step 2, `pixi run connect`** (`test_kit.py`) looks for each of the four device types and reports what it finds.
+**Step 2, `pixi run connect`** (`test_kit.py`) goes through the four device types one at a time. Switch a device on and press Enter to connect to it, type `s` to skip one you do not have, or `q` to stop. If it is not found, press Enter to try again. It ends with a summary.
 
-Both this step and the examples that use the kit connect through `kit.connect` in `kit.py`. It tries your first card and, if that finds nothing, your second. A device on the second card therefore takes longer to connect, so enter the card you use most first.
+Both this step and the examples that use the kit connect through `kit.connect` in `kit.py`. Each card that does not match costs up to 10 seconds, so a card that works is moved to the front of `cards.json` and tried first next time.
 
 `cards.json` is listed in `.gitignore`, so a team's cards are not committed, and `git pull` does not overwrite them. Each computer needs its own setup: doing it on a laptop does not set up the Pi.
 

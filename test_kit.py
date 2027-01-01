@@ -1,13 +1,46 @@
-"""Try to connect to each kind of device on your card. Nothing moves."""
+"""Step 2: connect to your devices one at a time. Nothing moves."""
 import legoeducation as le
 
 import kit
 
-saved = " or ".join(f"{c['colour']} {c['number']}" for c in kit.load_cards())
-print(f"Looking for devices on: {saved}")
+DEVICES = (
+    ("Single Motor", le.SingleMotor),
+    ("Double Motor", le.DoubleMotor),
+    ("Color Sensor", le.ColorSensor),
+    ("Controller", le.Controller),
+)
 
-for cls in (le.SingleMotor, le.DoubleMotor, le.ColorSensor, le.Controller):
-    device = kit.connect(cls)
-    print(f"{cls.__name__}: {'connected' if device.connected else 'not found'}")
-    if device.connected:
-        device.disconnect()
+
+def check(name, device_class):
+    """Wait for the user, then try to connect. Returns a word for the summary."""
+    while True:
+        answer = input(f"\n{name}: switch it on, then press Enter (s = skip, q = quit): ").strip().lower()
+        if answer == "q":
+            raise KeyboardInterrupt
+        if answer == "s":
+            return "skipped"
+        if answer:
+            continue
+        print("Looking... (up to 10 seconds for each card)")
+        device = kit.connect(device_class)
+        if device.connected:
+            device.disconnect()
+            return "connected"
+        print("Not found. Press Enter to try again, or s to skip.")
+
+
+def main():
+    kit.load_cards()  # stop now if setup has not been run
+    results = {}
+    try:
+        for name, device_class in DEVICES:
+            results[name] = check(name, device_class)
+    except (KeyboardInterrupt, EOFError):
+        print()
+    print("\nSummary")
+    for name, _ in DEVICES:
+        print(f"  {name}: {results.get(name, 'not checked')}")
+
+
+if __name__ == "__main__":
+    main()
