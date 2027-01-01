@@ -230,7 +230,7 @@ the same loop.
 ## What has been tried
 
 One kit and a Raspberry Pi 4, started from Windows 11 and Ubuntu laptops. Card
-filtering, the dashboard and the camera page have been used. macOS, battery running, several kits
+filtering, the dashboard and the camera page have been used. Battery running, several kits
 in one room and match-length runs have not been tried. Some calls listed above
 come from the library's signatures and have not been run on hardware, so try a
 new call on its own first.

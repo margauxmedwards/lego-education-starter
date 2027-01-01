@@ -23,14 +23,14 @@ Windows 10 and 11 normally come with `ssh`. Type `ssh -V` to check.
 
 <div data-os="mac" markdown="1">
 
-**Mac:** you need a Mac with an Apple chip (M1 or newer). Intel Macs will not work with this project as it is. Open Terminal and run these one at a time. The first one opens a window; click Install and wait for it to finish:
+**Mac:** open Terminal and run these one at a time. The first one opens a window; click Install and wait for it to finish:
 
 ```bash
 xcode-select --install
 curl -fsSL https://pixi.sh/install.sh | sh
 ```
 
-`ssh` is already there. We have not tried these steps on a Mac yet, so [tell us](https://github.com/margauxmedwards/lego-education-starter/issues) if something does not work.
+`ssh` is already there.
 
 </div>
 

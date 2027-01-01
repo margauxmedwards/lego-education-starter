@@ -14,10 +14,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import on_pi
+
+# On a laptop, hand over to the Pi now: a Mac does not have the camera library below.
+if __name__ == "__main__" and not on_pi.is_pi():
+    sys.exit(on_pi.run("follow.py", sys.argv[1:]))
+
 import cv2
 import numpy as np
 
-import on_pi
 import settings
 
 # Starting HSV range for a green object (OpenCV hue runs 0-179). Tune these for your object and lighting.
@@ -324,6 +329,4 @@ def main(drive):
 
 
 if __name__ == "__main__":
-    if not on_pi.is_pi():
-        sys.exit(on_pi.run("follow.py", sys.argv[1:]))
     main("--drive" in sys.argv)
