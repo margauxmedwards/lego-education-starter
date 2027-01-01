@@ -19,6 +19,7 @@ It is a community guide. It is not produced or endorsed by the LEGO Group, and i
 | [Quick connect](quick-connect.md) | Open the Pi's camera in your browser with one command |
 | [Colour follower](colour-follower.md) | Make a robot drive to a green object |
 | [Write your own programs](python.md) | Cheat sheet and challenges |
+| [Dashboard](dashboard.md) | See live readings from every device |
 | [Troubleshooting](troubleshooting.md) | Fix common problems |
 
 ## Licence
